@@ -16,7 +16,7 @@ FastAPI is pinned to 0.115.14 because the latest unbounded installation produced
 - Seventeen known campus meter/serial identifiers checked against distributable text files; no matches.
 - Token/private-key patterns, runtime files, student IDs and machine-specific paths checked.
 - Report redactions applied to PDF content and images, not painted over with recoverable text underneath. The public PDF was reopened, text-checked and rendered for visual inspection.
-- Both supplied videos are included; sampled footage shows the Mall workspace, with the password masked on the sign-in screen. The videos contain no audio tracks.
+- The captioned walkthrough is included; sampled footage shows the Mall workspace, with the password masked on the sign-in screen. The video contains no audio track.
 - Shell launchers pass `bash -n` syntax checks.
 
 ## iPad build

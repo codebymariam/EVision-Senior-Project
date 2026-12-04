@@ -6,7 +6,7 @@ Prepared for the EVision public GitHub repository on 5 December 2026.
 
 - Backend and iPad source, public tests and supporting integration code.
 - Synthetic demonstration inputs and non-campus research materials.
-- Captioned and uncaptioned Mall walkthrough videos.
+- Captioned Mall walkthrough video.
 - Eighteen application screenshots and walkthrough descriptions.
 - A clearly marked public edition of the final report.
 

@@ -25,7 +25,6 @@ The demonstration follows the **Mall workspace**. Its virtual operations replay 
 | Material | Link |
 |---|---|
 | Captioned walkthrough, approximately 3 minutes | [Watch/download MP4](docs/EVision_walkthrough.mp4) |
-| Walkthrough without captions | [Watch/download MP4](docs/EVision_walkthrough_no_text.mp4) |
 | Senior Design Project II final report, public edition | [Read PDF](docs/SDP_II_Final_Report_Public.pdf) |
 | Application screenshots | [18 screenshots](docs/screenshots) |
 | Walkthrough description | [Appendix A](docs/APPENDIX_A_WALKTHROUGH.md) |
