@@ -28,6 +28,6 @@ Return to the project root and follow `START_HERE.md`. Do not substitute fabrica
 
 - **ACN-Data:** Lee, Li and Low, ACM e-Energy (2019), DOI [10.1145/3307772.3328313](https://doi.org/10.1145/3307772.3328313). [Original dataset and access instructions](https://ev.caltech.edu/dataset).
 - **UrbanEV:** Li et al., Scientific Data 12, 523 (2025), DOI [10.1038/s41597-025-04874-4](https://doi.org/10.1038/s41597-025-04874-4). [Original repository, CC0](https://github.com/IntelligentSystemsLab/UrbanEV).
-- **Norway residential charging:** Åse Lekang Sørensen (2024), DOI [10.5281/zenodo.12730566](https://doi.org/10.5281/zenodo.12730566). [Original record, CC BY 4.0](https://zenodo.org/records/12730566). The included hourly aggregate was prepared in SDP I; it is a transformed research input, not an unchanged original file.
+- **Norway residential charging:** Åse Lekang Sørensen (2024), DOI [10.5281/zenodo.12730566](https://doi.org/10.5281/zenodo.12730566). [Original record, CC BY 4.0](https://zenodo.org/records/12730566). The project used an hourly aggregate prepared in SDP I. Original Norway inputs and research runners are not bundled in this minimal distribution.
 
-Bundled non-campus aggregates and research outputs retain their provenance in the integration folders. See `THIRD_PARTY_NOTICES.md`.
+Bundled non-campus aggregates and research outputs are in `data/research/` and `data/security/`. Attribution and source terms are listed in the root README.

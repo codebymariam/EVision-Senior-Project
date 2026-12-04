@@ -18,7 +18,7 @@
 | SECURITY TEST | Isolated Security Test Lab data | lab packets, lab quarantine, lab forecast inputs |
 | RESEARCH | Research dataset, not an operating site | ACN Caltech aggregate, UrbanEV |
 
-Rules enforced in code and tests:
+Data interpretation rules (the minimal package excludes the development test suite):
 * Simulated values are never called measured (tested: `FutureSimulation.*`).
 * Reconstructed hourly energy is always ESTIMATED.
 * The historical session records were **not** HMAC-signed when collected; the Security Center says "Not per reading — the
@@ -33,7 +33,7 @@ Rules enforced in code and tests:
 | Mall, Bus Station, Government Agency | `Dataset.zip` (Jiaxing, China), SHA-256 `a97a1e13…9181` | Zhang Y., Xu T., Chen T., Hu Q., Chen H., Hu X., Jiang Z. *A high-resolution electric vehicle charging transaction dataset with multidimensional features in China*. *Scientific Data* 12, 643 (2025). Data collected in Jiaxing, China. DOI 10.1038/s41597-025-04982-1; data DOI 10.6084/m9.figshare.28182251 |
 | Khalifa University | KU monthly meter records and charger asset registers (Main / SAN Campus), imported earlier into `evision_ku` | KU facilities data supplied for the senior project (unchanged since v18.x) |
 | External Research | ACN-Data (Caltech site, US) hourly aggregate; UrbanEV; the virtual charging site (simulated) | ACN-Data: Z. J. Lee, T. Li, S. H. Low, *ACN-Data: Analysis and Applications of an Open EV Charging Dataset*, ACM e-Energy 2019, DOI 10.1145/3307772.3328313; dataset at https://ev.caltech.edu/dataset. UrbanEV: H. Li et al., *UrbanEV: An open benchmark dataset for urban electric vehicle charging demand prediction*, *Scientific Data* 12, art. 523 (2025), DOI 10.1038/s41597-025-04874-4. The virtual site is simulated and has no external source. |
-| Research studies (KU transfer, security detection) | Norway residential charging sessions, aggregated to hourly demand (`research/ku_transfer/inputs/Norway_Hourly_Demand_corrected.csv`); ACN-Data and UrbanEV as above | Å. L. Sørensen, *Electric vehicle charging dataset with 35,000 charging sessions from 12 residential locations in Norway*, Zenodo (2024), DOI 10.5281/zenodo.12730566. The "corrected" hourly files come from the SDP I data preparation. This package does not describe those corrections; the report's method section must. KU exclusions are listed in `research/ku_transfer/derived/data_manifest.json`. |
+| Research studies (KU transfer, security detection) | Norway residential charging sessions, aggregated to hourly demand (`original SDP I Norway hourly input (not bundled)`); ACN-Data and UrbanEV as above | Å. L. Sørensen, *Electric vehicle charging dataset with 35,000 charging sessions from 12 residential locations in Norway*, Zenodo (2024), DOI 10.5281/zenodo.12730566. The "corrected" hourly files come from the SDP I data preparation. This package does not describe those corrections; the report's method section must. Private KU inputs and exclusions are not bundled. |
 
 Origin verification for the 🇨🇳 label: the publication states the data were collected in Jiaxing, Zhejiang; the file's district
 names (Tongxiang, Xiuzhou, Nanhu) are districts of Jiaxing. Time zone is not stated in the files: timestamps are stored as
@@ -57,5 +57,4 @@ flagged, flag rule) and the list of limitations.
 ## 5. Personal names
 
 No team member's name appears on any screen or in any UI-generated report or API response used by the app (tested:
-`ExecutiveHome.test_no_personal_names_in_ui_responses`; live scan in `tests/v21_live_check.py`). Attribution of original
-contributions is preserved in the archived technical documentation (`contrib/mohammed_cybersecurity/`, `integrations/team1/`).
+`ExecutiveHome.test_no_personal_names_in_ui_responses`; live scan in `tests/v21_live_check.py`). Attribution of original contributions is preserved in the root README and source code.

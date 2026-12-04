@@ -195,7 +195,7 @@ def _upsert_idempotent(db: Session, model, key_filter: dict, checksum: str, buil
 
 
 def locate_package(project_root: Path) -> dict:
-    historical = Path(project_root) / "integrations" / "team1" / "historical" / "SDP_Team2"
+    historical = Path(project_root) / "data" / "research"
     return {
         "historical_root": historical,
         "acn_forecasts": historical / "data" / "acn_forecasts.jsonl",

@@ -11,6 +11,7 @@ from fastapi import APIRouter, Body, Depends, HTTPException, Query
 from fastapi.responses import PlainTextResponse
 
 from app import ku_service as svc
+from app.distribution import PUBLIC_DEMO
 
 
 def build_ku_router(get_db: Callable[..., Any]) -> APIRouter:
@@ -20,7 +21,7 @@ def build_ku_router(get_db: Callable[..., Any]) -> APIRouter:
         org = db.info.get("organization")
         if org != "KU":
             raise HTTPException(403, "The KU monthly workspace is only available to the Khalifa University tenant.")
-        if (svc.PROJECT_ROOT / "PUBLIC_DISTRIBUTION").exists():
+        if PUBLIC_DEMO:
             raise HTTPException(503, "Campus data is excluded from this public distribution. Use a demo workspace.")
         from app.database import engines
         from app.ku_lab_store import create_ku_lab_tables, ku_lab_ready

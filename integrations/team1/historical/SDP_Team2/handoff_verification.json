@@ -1,8 +1,0 @@
-{
-  "passed": true,
-  "forecast_records": 2016,
-  "urbanev_records": 40320,
-  "decision_events": 24192,
-  "decision_forecast_joins_valid": true,
-  "future_evaluation_labels_removed_from_operational_exports": true
-}

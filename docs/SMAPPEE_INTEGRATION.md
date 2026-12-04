@@ -1,6 +1,6 @@
 # Smappee monitoring integration
 
-Read `SMAPPEE_START_HERE.txt` for installation and commissioning. This addition
+Read [Smappee setup](SMAPPEE_SETUP.txt) for installation and commissioning. This addition
 is disabled by default; neither preview requests nor default startup contact
 Smappee. Network calls begin only after enabled configuration, confirmed circuit
 mapping and server credentials are all present.
@@ -51,16 +51,3 @@ Changing the mapping creates a separate hashed evidence stream. Previous mapped
 rows are retained for audit but are not combined with the current mapping.
 Potentially signed plausible bias is not detected by this unit/format validator;
 this connector makes no intrusion-detection or production-certification claim.
-
-## Verification
-
-From the EVision folder, use the existing project's Python environment:
-
-```sh
-.venv/bin/python -m unittest discover -s tests -p 'test_smappee.py' -v
-```
-
-The offline tests exercise normalization, gaps, mapping, isolation, conflicts,
-rate limiting, token renewal, endpoint authorization and safe errors. No test
-contacts Smappee or opens an existing EVision database. A successful iOS Simulator
-target build checks the real SwiftUI sources and app project registration.

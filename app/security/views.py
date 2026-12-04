@@ -299,7 +299,7 @@ GLOSSARY_GENERIC = [
 
 @lru_cache(maxsize=1)
 def research_payload() -> dict[str, Any]:
-    root = config.CONTRIB_ROOT / "results"
+    root = config.BASELINE_ROOT
     out: dict[str, Any] = {"label": "SECURITY RESEARCH & VALIDATION — offline experiments on external research data, not live operational statistics",
                            "workspace": "External Research", "glossary": GLOSSARY}
     try:
@@ -323,7 +323,7 @@ def research_payload() -> dict[str, Any]:
             attacks.append(entry)
         fc = _csv(root / "forecast_metrics.csv")
         gate = next(r for r in fc if r["scenario"] == "clean" and r["mode"] == "rules_if_gate" and r["horizon_hours"] == "1")
-        meta = json.loads((root / "model" / "model_metadata.json").read_text())
+        meta = json.loads((root / "model_metadata.json").read_text())
         out["baseline"] = {
             "title": "Original EVGuard experiment — archived results, preserved unchanged",
             "source": "Archived SDP II cybersecurity package (results folder)",

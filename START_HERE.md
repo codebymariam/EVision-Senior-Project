@@ -1,4 +1,4 @@
-# EVision — how to run and test it on your laptop
+# EVision — how to run it on your laptop
 
 > **Public edition:** first follow [Data setup](docs/DATA_SETUP.md). Campus source data and measured research outputs are excluded. Use Mall, Bus Station, Government Agency or External Research. The KU monthly workspace is unavailable in this distribution. Historical counts below describe the full submission, not a new public-edition validation.
 
@@ -154,8 +154,8 @@ You **don't** need VS Code, Homebrew or any database tool besides Postgres.app. 
 | `EVision.command` | The launcher: `start`, `stop`, `status`, `credentials` |
 | `app/` | The server code |
 | `ios/` | The iPad app (Xcode project: `ios/EVIntelligence/EVIntelligence.xcodeproj`) |
-| `data/`, `research/`, `integrations/`, `contrib/` | The datasets and research inputs the server reads. Leave them where they are. |
-| `scripts/`, `simulator/`, `contracts/` | Helpers the launcher uses |
+| `data/` | The datasets and reference files the server reads. Leave them where they are. |
+| `scripts/`, `simulator/` | Helpers the launcher uses |
 | `docs/` | Optional reading: what is new and how features work |
 
 All data shown is from historical datasets or virtual operations based on them. Nothing is live telemetry from real chargers.

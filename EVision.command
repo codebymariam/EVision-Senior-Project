@@ -38,6 +38,7 @@
 # =============================================================================
 
 set -u
+PUBLIC_DEMO=1
 
 # ---------------------------------------------------------------- locations --
 ROOT="$(cd "$(dirname "$0")" && pwd -P)"
@@ -420,7 +421,7 @@ ensure_databases() {
 # ------------------------------------------------------------- KU Model Lab --
 KU_LAB_STATE="NOT CHECKED"
 ensure_ku_lab() {
-  if [ -f "$ROOT/PUBLIC_DISTRIBUTION" ]; then
+  if [ "$PUBLIC_DEMO" = "1" ]; then
     KU_LAB_STATE="OMITTED (public distribution; no campus data)"
     return 0
   fi
@@ -713,7 +714,7 @@ write_server_urls() {
 
 # ---------------------------------------------------------------- commands --
 cmd_start() {
-  if [ -f "$ROOT/PUBLIC_DISTRIBUTION" ] && [ ! -f "$ROOT/data/historical/jiaxing_ev_charging/Dataset.zip" ]; then
+  if [ "$PUBLIC_DEMO" = "1" ] && [ ! -f "$ROOT/data/historical/jiaxing_ev_charging/Dataset.zip" ]; then
     fail "Download the external Jiaxing Dataset.zip first; see docs/DATA_SETUP.md. Campus data is not included."
     return 1
   fi

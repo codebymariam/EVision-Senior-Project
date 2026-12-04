@@ -1,9 +1,0 @@
-family,model,horizon,MAE_kWh,RMSE_kWh,sMAPE_percent,mean_pinball_loss
-SDP1_causal_reproduction,Naive_Last_Hour,1,0.8480000000000001,1.2378690765772724,27.344432707824314,
-SDP1_causal_reproduction,Seasonal_Naive_24h,1,1.3391044776119403,1.8497603717335445,43.425627360407155,
-SDP1_causal_reproduction,Rolling_Mean_24h,1,2.758020522388059,3.127472292461937,69.99279667852218,
-SDP1_causal_reproduction,Ridge_a1,1,0.6398504907986649,0.845490660217961,31.75246761298008,
-SDP1_causal_reproduction,HGB_lr005_d6,1,0.7374456607137492,0.8773952438893274,29.454182450200676,
-SDP2_direct_quantile,sklearn_depth3,1,,,,0.33313497711145534
-SDP2_direct_quantile,sklearn_depth3,6,,,,0.33344447944954037
-SDP2_direct_quantile,sklearn_depth3,24,,,,0.3554250227558465

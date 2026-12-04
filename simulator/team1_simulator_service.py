@@ -41,8 +41,8 @@ from simulator.auth_client import API_BASE, login_headers, selected_organization
 
 SOURCE_ID = "ALIA_LOGGER_SIMULATOR"
 SOURCE_LABEL = "Alia unchanged hourly generator; UTC completed-hour adapter; Asia/Dubai profile setting"
-SOURCE_ROOT = PROJECT_ROOT / "integrations" / "team1" / "alia_logger" / "source"
-SEED_CSV = PROJECT_ROOT / "integrations" / "team1" / "alia_logger" / "results" / "run1" / "SYNTHETIC_completed_hours.csv"
+SOURCE_ROOT = PROJECT_ROOT / "simulator"
+SEED_CSV = PROJECT_ROOT / "data" / "demo_synthetic" / "completed_hours.csv"
 MODEL_CACHE = PROJECT_ROOT / "var" / "team1_simulator" / "quantile_model.joblib"
 HOUR = timedelta(hours=1)
 PEAK_KWH = float(os.getenv("EVISION_TEAM1_PEAK_KWH", "9.5"))
@@ -50,7 +50,7 @@ RETRAIN_EVERY_HOURS = int(os.getenv("EVISION_TEAM1_RETRAIN_EVERY_HOURS", str(DEF
 
 
 def _load_alia_generator():
-    generator_path = SOURCE_ROOT / "live_logger_simulator.py"
+    generator_path = SOURCE_ROOT / "hourly_generator.py"
     if not generator_path.is_file():
         raise FileNotFoundError(f"Alia generator not found: {generator_path}")
     spec = importlib.util.spec_from_file_location("evision_alia_simulator", generator_path)

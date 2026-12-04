@@ -1,8 +1,0 @@
-Read Team2_Integration_Handoff.pdf first. It is the current handoff instruction dated 30 September 2026.
-
-Unzip SDP_Team2_Passport_and_Replay.zip for historical streams/passport/replay.
-Unzip Alia_Logger_Integration_Code_and_Results.zip into a SEPARATE folder for simulator source, adapter, hybrid software-test code and results.
-
-Legacy notes in these packages describe earlier scope. No physical KU logger collection is required for this handoff. Their limitations on measured accuracy still apply. No continuous service or dashboard integration is claimed. Builders in the historical package need prior workspace artifacts; the already exported streams and standalone HTML can be consumed directly. The simulator package includes its reproduction instructions and dependencies.
-
-This package has been prepared for Shahad to send; delivery/acceptance is not asserted.

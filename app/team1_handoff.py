@@ -9,13 +9,13 @@ import pandas as pd
 
 
 def team1_handoff_root(project_root: str | Path) -> Path:
-    return Path(project_root) / "integrations" / "team1"
+    return Path(project_root) / "data"
 
 
 def load_team1_handoff(project_root: str | Path) -> dict:
     """Load the packaged ACN replay, UrbanEV scenarios, and passport assets."""
     root = team1_handoff_root(project_root)
-    historical = root / "historical" / "SDP_Team2"
+    historical = root / "research"
     forecast_path = historical / "data" / "acn_forecasts.jsonl"
     outcome_path = historical / "data" / "acn_outcomes.jsonl"
     if not forecast_path.is_file() or not outcome_path.is_file():

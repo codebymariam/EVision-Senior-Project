@@ -7,8 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SECRETS_PATH = Path(os.getenv("EVISION_SECURITY_SECRETS_PATH", str(ROOT / "var" / "security" / "device_secrets.json")))
-CONTRIB_ROOT = ROOT / "contrib" / "mohammed_cybersecurity" / "SDP2_Cybersecurity"
-STUDY_ROOT = ROOT / "research" / "security_detection"
+BASELINE_ROOT = ROOT / "data" / "security" / "baseline"
+STUDY_ROOT = ROOT / "data" / "security" / "studies"
 
 POLICY_VERSION = "evision-security-1 (port of evguard-policy-1)"
 # Mohammed's defaults, unchanged.

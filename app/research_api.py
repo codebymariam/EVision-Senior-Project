@@ -56,7 +56,7 @@ from app.wording import n_of
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-EVALUATION_ROOT = PROJECT_ROOT / "integrations" / "team1" / "historical" / "SDP_Team2" / "evaluation"
+EVALUATION_ROOT = PROJECT_ROOT / "data" / "research" / "evaluation"
 SIMULATOR_SOURCE_ID = "ALIA_LOGGER_SIMULATOR"
 SIMULATOR_LABEL = "SIMULATED DATA — UPDATING LIVE"
 TENANT_DISPLAY_NAME = "External Research"

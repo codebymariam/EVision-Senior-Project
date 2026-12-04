@@ -20,7 +20,8 @@ sys.path.insert(0, str(ROOT))
 
 
 def main() -> int:
-    if (ROOT / "PUBLIC_DISTRIBUTION").exists():
+    from app.distribution import PUBLIC_DEMO
+    if PUBLIC_DEMO:
         print("KU_LAB=OMITTED:campus data is not included in the public distribution")
         return 0
     ap = argparse.ArgumentParser()

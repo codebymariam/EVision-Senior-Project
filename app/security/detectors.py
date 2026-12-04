@@ -66,16 +66,12 @@ def isolation_forest_baseline():
     with _lock:
         if "b0" in _cache:
             return _cache["b0"]
-        import sys
-        root = str(config.CONTRIB_ROOT)
-        if root not in sys.path:
-            sys.path.insert(0, root)
-        from evguard.experiments import read_data, split_data
+        from app.security.evguard_v1.experiments import read_data, split_data
         from app.security.evguard_v1.anomaly import FrozenIsolationForest
-        rows = read_data(config.CONTRIB_ROOT / "data" / "acn_hourly.csv")
+        rows = read_data(config.BASELINE_ROOT / "acn_hourly.csv")
         train, calibration, _ = split_data(rows)
         model = FrozenIsolationForest.fit(train, calibration)
-        saved = json.loads((config.CONTRIB_ROOT / "results" / "model" / "model_metadata.json").read_text())
+        saved = json.loads((config.BASELINE_ROOT / "model_metadata.json").read_text())
         model.compatibility = {"threshold_refit": model.threshold, "threshold_archived": saved["threshold"],
                                "identical": abs(model.threshold - saved["threshold"]) < 1e-9}
         _cache["b0"] = model
@@ -132,12 +128,8 @@ def _conv(rows):
 
 
 def _acn_split():
-    import sys
-    root = str(config.CONTRIB_ROOT)
-    if root not in sys.path:
-        sys.path.insert(0, root)
-    from evguard.experiments import read_data, split_data
-    tr, ca, te = split_data(read_data(config.CONTRIB_ROOT / "data" / "acn_hourly.csv"))
+    from app.security.evguard_v1.experiments import read_data, split_data
+    tr, ca, te = split_data(read_data(config.BASELINE_ROOT / "acn_hourly.csv"))
     return _conv(tr), _conv(ca), _conv(te)
 
 

@@ -4,7 +4,7 @@
   database, loaded once into memory (≈ 60 k rows).
 * ``KUProvider``: KU monthly metered energy (Main Campus by default) through app.ku_service (read-only session on evision_ku).
 * ``ResearchProvider`` (External Research): the archived ACN-Data Caltech hourly aggregate used by the original security
-  research (contrib/…/data/acn_hourly.csv, read-only). Hourly research measurements, not an operating site.
+  research (data/security/baseline/acn_hourly.csv, read-only). Hourly research measurements, not an operating site.
 
 Every provider exposes the same period-series interface used by forecasting, replay, simulation, finance and sustainability:
 ``periods()`` → list of Period(start, end, energy_kwh, sessions, available_at) with the period total visible only from
@@ -26,7 +26,7 @@ from app.platform import store
 from app.platform.workspaces import WORKSPACES
 
 ROOT = Path(__file__).resolve().parents[2]
-ACN_FILE = ROOT / "contrib" / "mohammed_cybersecurity" / "SDP2_Cybersecurity" / "data" / "acn_hourly.csv"
+ACN_FILE = ROOT / "data" / "security" / "baseline" / "acn_hourly.csv"
 
 
 @dataclass
