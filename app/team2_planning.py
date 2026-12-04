@@ -1,6 +1,6 @@
 """Team 2 risk-aware infrastructure planning for External Research.
 
-Scope and honesty rules (see docs/PARAMETER_REGISTRY.md):
+Planning assumptions and limits:
 
 * Demand inputs are Team 1 forecasts of ENERGY in ONE target hour (h1/h6/h24)
   or the MAXIMUM HOURLY ENERGY over a window (peak24/peak48). They are never

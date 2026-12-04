@@ -1,6 +1,6 @@
 """Team 2 planning for the virtual charging site (Alia simulator) — v18.4.1, SDP manuscript conformant.
 
-Pure functions only (no database), so every equation is unit-tested (tests/test_sim_site.py).
+Pure planning functions; no database access.
 
 What changed from v18.4 (methodology correction)
 -------------------------------------------------

@@ -5,7 +5,7 @@ created only on the External Research database. The protected KU database
 (evision_ku) never receives these tables, and nothing in this module writes to
 KU.
 
-Hierarchy (documented in TEAM1_INTEGRATION_GUIDE.md):
+Data hierarchy:
 
     Tenant (External Research / OTHERCOMPANY)
       -> Dataset (ACN, URBANEV, SIMULATOR)

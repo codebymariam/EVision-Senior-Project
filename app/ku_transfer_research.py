@@ -89,7 +89,7 @@ class Bundle:
         missing = [f for f in self.FILES if not (base / f).exists()]
         if missing:
             raise ResearchUnavailable("Research artifacts missing: " + ", ".join(missing) +
-                                      ". Run research/ku_transfer/run.py all (see research/ku_transfer/REPORT.md).")
+                                      ". Campus research outputs and experiment runners are excluded from this public distribution.")
         rd = lambda f: json.loads((base / f).read_text())  # noqa: E731
         self.config, self.manifest = rd("config.json"), rd("derived/data_manifest.json")
         self.e1, self.e2, self.e3 = rd("results/e1_summary.json"), rd("results/e2_summary.json"), rd("results/e3_summary.json")
@@ -349,8 +349,7 @@ class Bundle:
                              {"name": "Interval level / min errors", "value": f"{self.config['intervals']['level']} / {self.config['intervals']['min_errors']}"},
                              {"name": "Bootstrap", "value": f"{self.config['bootstrap']['reps']} reps, seed {self.config['bootstrap']['seed']}"},
                              {"name": "Acceptance margin / CI", "value": f"{self.config['acceptance_rule_E4']['margin_relative']:.0%} / {self.config['acceptance_rule_E4']['ci_level']:.0%}"}],
-                "reproduce": ["python research/ku_transfer/prepare_data.py", "python research/ku_transfer/run.py all",
-                              "python research/ku_transfer/make_tables.py", "python -m unittest tests.test_ku_transfer_research"],
+                "reproduce": ["Campus research outputs and experiment runners are excluded from this public distribution."],
                 "database_note": "No database is read or written by the study or by this API; evision_ku is untouched."}
 
 

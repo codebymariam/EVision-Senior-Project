@@ -1,6 +1,6 @@
 """Idempotent importer for the Team 1 -> Team 2 handoff into External Research.
 
-Design rules (see TEAM1_INTEGRATION_GUIDE.md):
+Import rules:
 * Raw files are read with the standard library so source strings, offsets and
   naive source clocks are preserved exactly.
 * Every row gets a SHA-256 checksum of its canonical raw content.

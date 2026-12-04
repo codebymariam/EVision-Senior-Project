@@ -2,7 +2,7 @@
 
 A transparent model-comparison engine for MONTHLY campus energy series.
 
-Guarantees (each one is covered by tests in tests/test_ku_model_lab.py):
+Model evaluation rules:
 
 * ``run_model_lab`` receives ONLY the training history (months <= cutoff).  It
   never sees later months, so future/hold-out actuals cannot influence model
