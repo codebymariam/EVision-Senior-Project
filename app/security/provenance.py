@@ -1,18 +1,8 @@
-"""Forecast-input integrity (v20.1).
+"""Record and verify the exact inputs used by a Mall forecast.
 
-For every Mall forecast batch (site or charger, one origin, one model run) EVision records which hourly inputs the
-forecaster could see — the 168-hour feature window that ends at the origin — and how each hour is backed:
-
-  SIGNED       every charger reading of that hour has a matching ACCEPTED device-signed security record
-  UNSIGNED     the reading exists but has no signed record (Mall history generated before v20.1)
-  MISSING      no reading (meter not reported, or reading rejected) — never zero-filled
-  QUARANTINED  a security record for that hour was quarantined (it can never be an input)
-  FLAGGED      accepted but flagged by the advisory statistical detector (it IS an input; review requested)
-
-plus a SHA-256 over the exact (hour, kWh) series. ``verify`` recomputes the series from the Mall database and the
-security records and reports VERIFIED or MISMATCH, i.e. whether the stored inputs were altered after the forecast.
-Only the Mall Use Case has device-signed inputs; KU and the virtual site are reported as unsigned.
-"""
+Each input hour is signed, unsigned, missing, quarantined or advisory-flagged.
+Verification recomputes the input-series hash without changing source data.
+A matching hash proves consistency, not the truth of the measurements."""
 
 from __future__ import annotations
 

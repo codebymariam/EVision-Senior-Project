@@ -1,15 +1,9 @@
-"""Forecast-Residual Detector (v20.2 candidate D4) — ADVISORY runtime detector.
+"""Advisory detector for forecast residuals and persistent changes.
 
-Selected by the pre-registered v20.2 rule (research/security_detection/PREREGISTRATION_v20_2.json): it met the targets on
-2 of 9 unseen sites (C2: 0 of 9) with a lower median false-positive rate. That is far from the 7-of-9 bar for automatic
-rejection, so it only FLAGS readings for review; it never rejects them.
-
-For an incoming hourly reading x_t the detector looks up EVision's +1 h median forecast for that hour (P50, issued one hour
-earlier), computes the residual z = (x_t − P50) / scale and keeps an exponentially weighted average (λ = 0.2) of the clipped
-residual. Flag if |EWMA| > h or |z| > tau. scale / tau / h come from clean, chronologically earlier calibration pairs only.
-When no +1 h forecast exists for the hour (e.g. the previous hour is missing), the Contextual Anomaly Detector (C2) is used
-instead and the flag says so.
-"""
+Residuals compare incoming energy with the earlier +1 h median forecast. Scale
+and thresholds come from earlier clean calibration pairs. Without a forecast,
+the seasonal-residual detector is used. The research results did not support
+automatic rejection. Protocol: data/security/studies/PREREGISTRATION_v20_2.json."""
 
 from __future__ import annotations
 

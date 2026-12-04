@@ -1,24 +1,8 @@
-"""Additive, auditable evision_security migrations (v20.2).
+"""Additive migrations for the security database.
 
-1. ``2026-10-28-additive-columns`` — ADD COLUMN IF NOT EXISTS ``legacy_tenant`` on the record tables and ``lab`` on
-   ``sec_demo_runs`` (no column is dropped or retyped; existing rows keep every value).
-2. ``2026-10-28-reclassify-acn-lab-records`` — v20.1 registered an ACN replay logger (``lab-logger-MALL``) under the Mall
-   workspace, so an ACN demonstration started from the Mall was stored as tenant MALL. Those rows are not Mall data.
-   Provenance is checked record by record:
-     * every accepted packet's canonical JSON says ``source_dataset = ACN`` and ``site_id = SECURITY_LAB_ACN``, the device is
-       ``lab-logger-MALL`` and the run's stream is ``lab-acn-r<run>`` → origin UNAMBIGUOUS → moved to External Research
-       (``OTHERCOMPANY``) with ``legacy_tenant = 'MALL'``;
-     * any row that cannot be proven → tenant ``LEGACY_REVIEW`` (visible to no workspace; kept for review).
-   Nothing is deleted, no value is changed, nothing is relabelled as Mall data. The device row is retired (revoked) and
-   moved with its records. Counts are stored in ``sec_migrations`` and as one audit row in each affected workspace.
-3. ``2026-10-28-system-and-unknown-rows`` — rows with tenant SYSTEM (startup notes) and UNKNOWN (packets from unregistered
-   devices that claimed no known site) stay where they are and are shown to no workspace (documented, not guessed).
-4. ``2026-10-28-v21-retire-fictional-mall`` (v21.0) — the Mall workspace now holds the historical Shopping Mall sessions. Every
-   security record of the v20 fictional six-charger simulator and of the v20.2 synthetic Mall lab (accepted / quarantined
-   packets, audit rows, forecast-input manifests, lab runs, replay state, detector models and state, devices) moves to the
-   hidden tenant MALL_LEGACY_SIM with ``legacy_tenant = 'MALL'`` (record tables). Only the Mall login's own sign-in events
-   (channel ``auth``) stay with the Mall workspace. Nothing is deleted or changed; the synthetic lab devices are revoked.
-"""
+Legacy ACN lab records are reassigned only when packet and run provenance agree.
+Ambiguous records stay hidden for review. Original workspace metadata and audit
+records are retained; no historical workspace database is changed."""
 
 from __future__ import annotations
 

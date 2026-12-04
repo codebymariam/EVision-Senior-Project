@@ -1,16 +1,8 @@
-"""Runtime security-log sink (v20.1).
+"""Shared audit log for ingestion, authentication and forecast-integrity events.
 
-Every ingestion path writes its security-relevant decisions here, so the Security Center shows one history:
-  device_gateway       signed packets (Mohammed's contract) — written by the engine itself
-  mall_ingest          Mall hours: reading accepted only with a matching device-signed security record
-  legacy_measurements  POST /api/v1/measurements (user-session authenticated, NOT device-signed)
-  site_simulator       External Research virtual-site simulator (user-session authenticated, NOT device-signed)
-  auth                 failed workspace sign-ins (email stored only as a SHA-256 prefix; passwords never)
-  forecast_integrity   forecast-input manifests and their verification
-  demo / review / system
-
-Logging must never break ingestion: failures are swallowed and printed once (without payloads).
-"""
+Signed device packets are distinguished from session-authenticated uploads.
+Emails are stored as hash prefixes, never with passwords. Logging failures must
+not interrupt ingestion or print incoming payloads."""
 
 from __future__ import annotations
 

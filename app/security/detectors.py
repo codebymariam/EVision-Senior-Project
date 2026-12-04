@@ -1,23 +1,9 @@
-"""Run-time statistical detectors — ADVISORY (flag for review; never reject unless EVISION_SECURITY_STATISTICAL_MODE=enforce).
+"""Workspace-specific anomaly detectors, advisory by default.
 
-v20.2 (pre-registered follow-up, research/security_detection/results/RESULTS_v20_2.md): the Forecast-Residual Detector
-(D4) replaces the Contextual Anomaly Detector (C2) as the advisory runtime detector; C2 remains the fallback when no
-+1 h forecast exists for an hour. Each workspace's detectors are fitted only on that workspace's own data:
-
-* External Research Security Test Lab (archived ACN replay): Isolation Forest Baseline (refit with the original EVGuard
-  procedure, checked against the archived threshold) + Forecast-Residual Detector (EVision forecaster fitted on the ACN
-  training split; thresholds from the ACN calibration split) + C2 fallback.
-* Mall Security Test Lab: Forecast-Residual Detector + C2 fallback fitted on SYNTHETIC Mall training / calibration data
-  (app/security/mall_lab_data.py). Never ACN data.
-* Mall production meters: Forecast-Residual Detector on the Mall forecaster's stored +1 h forecasts once ≥ 168 matured
-  forecast/reading pairs exist for the charger (thresholds from those earlier pairs, then frozen); C2 fallback fitted on
-  the charger's own signed history (≥ 21 days). Thresholds were fitted on SIMULATED Mall data: nothing here is validated
-  on real Mall measurements.
-* KU: no device-signed stream, no statistical detector.
-
-No pickles are loaded. The archived Isolation Forest artifact (scikit-learn 1.9.1) is refit with the original code instead
-(identical threshold and scores — research/security_detection/results/A_baseline_reproduction.json).
-"""
+The forecast-residual detector uses an earlier forecast and falls back to the
+seasonal-residual detector when none is available. Training and calibration use
+the workspace's own data. External Research also loads the EVGuard baseline.
+A flag requests review; rejection requires explicit enforce configuration."""
 
 from __future__ import annotations
 
@@ -66,7 +52,7 @@ def isolation_forest_baseline():
     with _lock:
         if "b0" in _cache:
             return _cache["b0"]
-        from app.security.evguard_v1.experiments import read_data, split_data
+        from app.security.evguard_v1.data import read_data, split_data
         from app.security.evguard_v1.anomaly import FrozenIsolationForest
         rows = read_data(config.BASELINE_ROOT / "acn_hourly.csv")
         train, calibration, _ = split_data(rows)
@@ -128,7 +114,7 @@ def _conv(rows):
 
 
 def _acn_split():
-    from app.security.evguard_v1.experiments import read_data, split_data
+    from app.security.evguard_v1.data import read_data, split_data
     tr, ca, te = split_data(read_data(config.BASELINE_ROOT / "acn_hourly.csv"))
     return _conv(tr), _conv(ca), _conv(te)
 

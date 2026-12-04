@@ -1,9 +1,7 @@
-"""The evision_security PostgreSQL database (v20.1).
+"""Separate PostgreSQL storage for security records.
 
-Its own database so security test traffic, demonstration attacks and audit logs never enter evision_ku,
-evision_othercompany or evision_mall. Tenant separation inside it is enforced by a ``tenant`` column that every API
-query filters on (the tenant comes from the signed login token, never from the request).
-"""
+Workspace identity comes from the signed-in session. Security records are kept
+apart from source-history databases, with tenant filtering on every API query."""
 
 from __future__ import annotations
 

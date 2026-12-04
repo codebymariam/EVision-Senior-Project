@@ -1,23 +1,8 @@
-"""Security Test Lab — controlled, isolated demonstrations in EVERY workspace (v21.0).
+"""Controlled Security Test Lab runs on workspace-specific TEST streams.
 
-Each workspace has its own lab, its own test devices and its own fixture data; nothing crosses workspaces:
-
-* External Research — ``ACN_RESEARCH``: the archived EVGuard experiment data (external ACN aggregate, start of the original
-  test period, real public timestamps) replayed by ``lab-logger-OTHERCOMPANY``.
-* Khalifa University — ``KU_SYNTHETIC``: a virtual KU test logger sending SYNTHETIC signed packets (seeded generator; energy
-  limit = the most common listed rating of KU Main Campus chargers), plus TEST copies of imported KU monthly records for the
-  import-integrity checks. KU meter records are only READ; nothing is ever written to evision_ku.
-* Mall / Bus Station / Government Agency — ``SESSION_<WORKSPACE>``: the workspace's busiest real charging post sends signed
-  TEST packets whose values are a REPLAY-DERIVED TEST COPY of that post's recorded sessions (hourly energy ESTIMATED), with a
-  configured TEST-device rating; plus TEST copies of historical session records for the record-integrity checks. The
-  historical records are protected by database triggers and are never modified.
-
-Every row is ``is_test = true`` with the run id and lives only in evision_security. Outcome categories:
-  PREVENTED            manipulated value rejected and quarantined
-  DETECTED — ADVISORY  manipulated value flagged but accepted (it still reaches forecasts)
-  MISSED               manipulated value accepted without any flag
-  VALID                legitimate value or retry handled correctly;  FALSE ALARM  legitimate value flagged
-"""
+External Research replays ACN data; the campus lab uses synthetic inputs;
+session workspaces use replay-derived test copies. Lab events stay separate
+from operational records and never modify the source history."""
 
 from __future__ import annotations
 

@@ -1,21 +1,8 @@
-"""Device registry (v20.1).
+"""Backend device registry and credential storage.
 
-Secrets stay on the backend: each device's HMAC secret and API token are generated once into
-``var/security/device_secrets.json`` (file mode 0600, never in the ZIP, never sent to the iPad). The database keeps
-only the SHA-256 digest of the token plus non-secret metadata (tenant, site, stream policy, origin, energy limit).
-Existing secrets are never regenerated (Mohammed: "setup refuses to overwrite existing credentials").
-
-Registered devices:
-* Mall Use Case (Simulated): one simulated meter per charger (``mall-meter-MALL-01`` …). The energy limit is the
-  charger rating × 1 h (a simulation assumption, but a physical bound for that simulated charger).
-* Security Test Labs (v20.2): External Research replays the archived ACN aggregate (``lab-logger-OTHERCOMPANY``); the
-  Mall has its own lab meters ``mall-lab-MALL-0x`` with synthetic Mall data. No lab crosses workspaces.
-* KU: none. No authenticated KU logger exists; KU monthly Facilities imports remain UNSIGNED HISTORICAL IMPORTS.
-
-v21.0: the fictional Mall meters move to the hidden legacy tenant; every workspace has its own Security Test Lab devices
-(KU: one virtual test logger; Mall / Bus Station / Government Agency: one test device per real charging post; External
-Research: the ACN replay logger). Lab devices only accept TEST streams of a RUNNING lab run of their own workspace.
-"""
+HMAC secrets and device tokens are created once in a mode-0600 local file and
+are never sent to the iPad. The database stores token digests and source policy.
+Existing credentials are not overwritten; test devices use separate streams."""
 
 from __future__ import annotations
 

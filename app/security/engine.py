@@ -1,30 +1,9 @@
-"""PostgreSQL port of Mohammed's ``SecurityEngine`` (evguard_v1/core.py) for EVision v20.1.
+"""EVGuard validation adapted to PostgreSQL and workspace-scoped storage.
 
-The decision sequence is Mohammed's, in the same order and with the same reason codes:
-
-  device lookup → revocation → API token (constant time) → HMAC-SHA256 over DOMAIN + canonical packet
-  → schema 1.0 → source authorization (site / dataset / stream bound to the device)
-  → [one atomic transaction per stream]
-     message-id identity: exact retry → DUPLICATE_<prior disposition>; altered reuse → MESSAGE_ID_REUSE
-     sequence must increase (STALE_SEQUENCE); authenticated, valid envelopes reserve their sequence
-     sent-time freshness (STALE_SENT_AT / FUTURE_SENT_AT), FUTURE_MEASUREMENT,
-     source time increasing (SOURCE_TIME_NOT_INCREASING) and no overlap (SOURCE_INTERVAL_OVERLAP),
-     NEGATIVE_ENERGY, ENERGY_ABOVE_LIMIT, then the optional statistical detector
-  → accepted or quarantined, audit row, envelope row (all in one commit).
-
-EVision adaptations (each marked ``# EVision adaptation (An)`` below; full list in CYBERSECURITY_IMPLEMENTATION_LOG.md):
-  A1 tenant-scoped rows in the separate evision_security database; the device's tenant comes from the registry.
-  A2 the stored token is a SHA-256 digest, compared in constant time (Mohammed kept the token in a private config file).
-  A3 HMAC secrets are read from the backend-only secrets file.
-  A4 stream policies: fixed, Mall reset generation (``<base>-g<n>``) and security-lab runs (``<base>-r<n>``).
-  A5 ``clock_policy = simulation`` devices skip FUTURE_MEASUREMENT only (a simulated clock may run ahead of the wall
-     clock); every other time check still applies.
-  A6 data origins ``external_replay`` and ``simulated`` (never LIVE).
-  A7 statistical detection is ADVISORY by default: a flag accepts the value and opens a review event; ``enforce`` keeps
-     Mohammed's quarantine behaviour (trust ≤ 40). Detector failure in enforce mode fails closed (his rule).
-  A8 PostgreSQL transaction-scoped advisory lock per (tenant, device, stream) replaces SQLite ``BEGIN IMMEDIATE``.
-  A9 every decision also records channel, severity, detection method, action taken and review status.
-"""
+The original check order is retained: device authentication, packet integrity,
+schema and source authorization, then replay, sequence, timestamp and energy
+checks. Each disposition is transactional. Statistical flags are advisory unless
+enforcement is explicitly enabled."""
 
 from __future__ import annotations
 

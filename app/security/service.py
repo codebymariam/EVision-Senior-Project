@@ -1,4 +1,4 @@
-"""Shared engine instances and startup (v20.1)."""
+"""Shared security engines and startup initialization."""
 
 from __future__ import annotations
 

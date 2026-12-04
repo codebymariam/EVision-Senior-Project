@@ -1,12 +1,9 @@
-"""Contextual / residual / CUSUM detector candidates (v20.1, pre-registered in research/security_detection/PREREGISTRATION.json).
+"""Contextual, seasonal-residual and CUSUM anomaly detectors.
 
-Pure functions plus small JSON-serialisable parameter dicts (no pickles). Fitted on clean training, thresholds from
-clean calibration only. The reference (training median / MAD) is never updated at run time, so an undetected accepted
-attack cannot shift it. Missing hours are skipped, never zero-filled.
-
-Definitions (verbatim from the pre-registration):
-  C1 contextual robust z, C2 seasonal residual, C3 two-sided CUSUM on clipped C1 z (k = 0.5), C4 = C1(0.5 %) OR C3(0.5 %).
-"""
+Parameters use clean training data and thresholds use clean calibration data.
+The reference stays fixed at runtime; missing hours are skipped. C1 is robust z,
+C2 is seasonal residual, C3 is CUSUM, and C4 combines C1 and C3.
+Protocol: data/security/studies/PREREGISTRATION.json."""
 
 from __future__ import annotations
 

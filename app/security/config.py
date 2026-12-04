@@ -1,4 +1,4 @@
-"""Security configuration (v20.1). Environment-driven, validated, no secrets."""
+"""Security settings and runtime paths. Credentials come from the environment."""
 
 from __future__ import annotations
 

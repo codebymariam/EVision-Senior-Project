@@ -1,15 +1,8 @@
-"""v20.2 follow-up detector candidates D1–D3 (pre-registered in research/security_detection/PREREGISTRATION_v20_2.json).
+"""Research candidates for detecting persistent changes in seasonal residuals.
 
-All three extend the v20.1 C2 seasonal-residual detector (app/security/contextual.py, unchanged) with memory, aimed at
-small persistent manipulations (bias / drift) that a single-hour threshold cannot see:
-
-  D1  persistence  — C2 alarm OR >= 4 of the last 6 hours beyond tau_p with the same sign
-  D2  residual EWMA — |EWMA_0.2(clip z)| > h_e OR |z| > C2's 99.5 % calibration tail
-  D3  residual CUSUM — two-sided CUSUM (k = 0.5) on clip(z) > h OR |z| > C2's 99.5 % tail
-
-Thresholds come from clean calibration only. JSON-serialisable parameters; no pickles. Research use; runtime use only if
-the pre-registered promotion rule is met (it was not — see research/security_detection/results/RESULTS_v20_2.md).
-"""
+D1 checks persistence, D2 uses EWMA and D3 uses CUSUM. Thresholds are calibrated
+on clean data. These candidates did not meet the promotion rule for runtime use.
+Protocol: data/security/studies/PREREGISTRATION_v20_2.json."""
 
 from __future__ import annotations
 

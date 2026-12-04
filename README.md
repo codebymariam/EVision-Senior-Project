@@ -12,7 +12,7 @@ A design project completed by a team at Khalifa University, using SwiftUI for an
 - Uses the Forecast Time Machine to forecast from a historical cutoff and compare the forecast with recorded outcomes.
 - Recommends Invest, Monitor or Abstain, with reasons and constraints.
 - Compares charging infrastructure options, costs and carbon estimates.
-- Checks incoming data and records security events.
+- Checks device signatures, handles duplicate readings and keeps separate audit records for each workspace.
 
 Within the Mall workspace, users can run simulations to explore charging demand, cost and carbon footprint. These simulations use historical charging-session patterns. They do not collect live data from charging stations.
 

@@ -1,20 +1,8 @@
-"""Presentation layer of the Security Center (v20.2): classification, neutral wording, record → JSON.
+"""Security records and research results formatted for the app.
 
-Everything returned to the app passes through these functions, so user-facing text is neutral (no individual names) and
-every event carries the same, documented classification:
-
-  incident_class  VIOLATION   a measurement / packet that was rejected and quarantined (or a failed forecast-input check)
-                  ADVISORY    accepted but flagged by the statistical detector — an anomaly, NOT a confirmed attack
-                  ACCESS      a failed workspace sign-in (informational unless repeated)
-                  INFORMATIONAL accepted, duplicate, startup, review and other routine records
-                  TEST        Security Test Lab / acceptance-test records (never counted operationally)
-  investigation   OPEN · REVIEWED · RESOLVED · NOT REQUIRED · TEST
-  incident_key    device + measurement hour: the gateway rejection and the matching Mall-ingest exclusion of the same
-                  reading are ONE incident with two linked audit records.
-
-Navigation badge rule (documented, actionable): number of distinct OPEN incidents of class VIOLATION in the workspace
-(operational only). Advisory anomalies awaiting review are counted separately and never in the badge.
-"""
+Events distinguish violations, advisories, access failures, routine information
+and isolated tests. An anomaly flag is not a confirmed attack. Responses omit
+secrets and keep test activity separate from operational records."""
 
 from __future__ import annotations
 

@@ -1,18 +1,8 @@
-"""Mall Use Case (Simulated) ⇄ security gateway (v20.1).
+"""Link signed simulator readings to accepted security records.
 
-Pipeline for every completed simulated hour:
-  simulated meter (one per charger) → signed schema-1.0 packet → POST /api/v1/security/device/measurements[/batch]
-  → authentication, integrity, replay, timestamp and sanity checks (Mohammed's order) → ACCEPTED or QUARANTINED
-  → POST /api/v1/mall/ingest/hours stores a meter reading ONLY if an ACCEPTED, non-test security record of that
-    charger, hour and current reset generation carries exactly the same energy; otherwise the reading is quarantined
-    in the Mall database (SECURITY_RECORD_MISSING / SECURITY_VERDICT / SECURITY_VALUE_MISMATCH) and left MISSING.
-
-Streams: ``mall-<charger>-g<reset generation>``. A reset of the simulated clock starts a new generation, so the replay
-and source-time checks stay strict inside a generation while a rewound simulation can be replayed honestly.
-Sequence = simulated hour index since the history start + 1; message id = ``<stream>:<hour start>``.
-
-Mall history generated before v20.1 has no signed records and stays labelled "unsigned (pre-v20.1)".
-"""
+A Mall reading is stored only when the device, hour, generation and energy match
+an accepted non-test record. Otherwise it remains missing and is quarantined.
+A simulator reset starts a new stream generation; validation remains strict."""
 
 from __future__ import annotations
 

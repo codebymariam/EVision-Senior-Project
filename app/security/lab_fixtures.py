@@ -1,16 +1,9 @@
-"""Security Test Lab fixtures — workspace-specific TEST inputs (v21.0). Fixtures are computed in memory; nothing is written to any
-history database.
+"""Workspace-specific, in-memory fixtures for the Security Test Lab.
 
-* Mall / Bus Station / Government Agency — REPLAY-DERIVED TEST COPY: for one real charging post of the workspace (the post
-  with the most recorded sessions in the fixture window — a deterministic, data-only rule) the hourly energy is ESTIMATED by
-  spreading each recorded session's energy evenly over its recorded duration. Window = the last 90 days of the source:
-  days 1–35 train the lab forecaster / detector, days 36–49 are clean calibration, days 50–90 are replayed in the lab.
-  Packet timestamps: the source records local time without a zone; the TEST packets express it as UTC by assuming China
-  Standard Time (UTC+8) — stated on every step. The historical records themselves are never modified.
-* KU — SYNTHETIC: a seeded generator of plausible campus charging for one virtual test logger whose energy limit is the most
-  common listed rating of KU Main Campus chargers. Nothing is derived from KU's monthly meter records, and no KU logger
-  exists — the packets are clearly synthetic test fixtures.
-"""
+Session fixtures spread recorded energy over each session's duration and are
+labelled estimates. Days 1-35 train, 36-49 calibrate and 50-90 provide replay.
+Test timestamps assume China Standard Time for source-local records. Campus
+fixtures are synthetic. No fixture writes to the historical databases."""
 
 from __future__ import annotations
 

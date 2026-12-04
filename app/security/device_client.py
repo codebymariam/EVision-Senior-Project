@@ -1,11 +1,8 @@
-"""Device-side helpers for the simulated device clients (Mall simulator, security-lab demonstration, scripts).
+"""Packet signing for backend-side simulated devices.
 
-Packets follow Mohammed's schema 1.0 exactly (11 fields) and are signed with his ``sign_packet`` (HMAC-SHA256 over
-the fixed domain ``POST\\n/v1/measurements\\n`` + canonical JSON). The domain string is part of the signature
-contract, not the URL, so packets signed for his gateway verify unchanged in EVision.
-
-These helpers run in backend-side processes only. The SwiftUI app never receives a device secret or token.
-"""
+The EVGuard schema uses HMAC-SHA256 over a fixed domain and canonical JSON.
+The signature domain is part of the contract, independent of the gateway URL.
+Device secrets and tokens are never sent to the iPad application."""
 
 from __future__ import annotations
 

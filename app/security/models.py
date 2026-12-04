@@ -1,16 +1,8 @@
-"""evision_security tables (v20.1). Every row carries ``tenant``; every query in the API filters by it.
+"""Workspace-scoped tables for security records and detector state.
 
-Mapping to Mohammed's SQLite schema (evguard_v1/store.py):
-  state      -> sec_state       (+ tenant)
-  envelopes  -> sec_envelopes   (+ tenant)
-  accepted   -> sec_accepted    (+ tenant, device_id, typed source_time / energy, advisory flags, is_test, demo_run_id)
-  quarantine -> sec_quarantine  (+ tenant, device/stream/source time when parseable, review status)
-  audit      -> sec_audit       (+ tenant, channel, event type, severity, detection method, review status; it is also
-                                 EVision's runtime security log for the other ingestion paths)
-New: sec_devices (registry metadata, token digests only), sec_forecast_inputs (forecast-input provenance),
-sec_detector_models (JSON parameters, no pickles), sec_detector_state (CUSUM state), sec_demo_runs.
-No table stores a password, HMAC secret, device token, user token or signature.
-"""
+These extend the EVGuard reference schema with device metadata, audit channels,
+review state, test-run identifiers and forecast-input provenance. Tokens are
+stored as digests and detector parameters as JSON."""
 
 from __future__ import annotations
 

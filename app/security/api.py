@@ -1,18 +1,8 @@
-"""EVision Security Center API and EVGuard device gateway (v20.2).
+"""Security Center API and device gateway.
 
-Workspace isolation (requirement: a security property, not a display filter):
-* The workspace is taken ONLY from the signed-in user's server-side session token (``decode_token``); no endpoint accepts
-  a workspace / tenant parameter from the client.
-* Every query filters ``tenant == <session workspace>``. Rows of tenant SYSTEM / UNKNOWN / LEGACY_REVIEW are shown to no
-  workspace. Detail, review, verify, export and Test Lab endpoints return 404 for a record of another workspace (the same
-  answer as for a record that does not exist, so ids cannot be probed).
-* Security Research & Validation (archived EVGuard experiments, ACN / Norway / UrbanEV studies) belongs to External
-  Research only; KU and Mall receive 403.
-* No endpoint returns a password, HMAC key, device token, user token or packet signature.
-
-Device gateway (unchanged contract): ``POST /api/v1/security/device/measurements`` (alias ``/v1/measurements``) and a batch
-form for the co-located simulated meters; plain HTTP only from loopback.
-"""
+The signed-in session determines the workspace; queries and record access are
+scoped to it. Cross-workspace records return 404. Research results are restricted
+to External Research. Responses never include device secrets or tokens."""
 
 from __future__ import annotations
 
