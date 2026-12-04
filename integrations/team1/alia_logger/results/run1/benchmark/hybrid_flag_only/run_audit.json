@@ -1,0 +1,30 @@
+{
+  "input_rows": 2402,
+  "grid_hours": 2402,
+  "timezone": "Asia/Dubai",
+  "input_timestamp_convention": "end",
+  "internal_timestamp_convention": "interval_end",
+  "units": "kWh per completed hour",
+  "policy": "hybrid_flag_only",
+  "invalid_or_missing_reference_hours": 0,
+  "suspected_anomalies": 55,
+  "experimental_replacements": 0,
+  "warning": "Reference unchanged across policies; anomaly flags are not confirmed errors.",
+  "dataset_kind": "SYNTHETIC_LOGGER_SOFTWARE_CHECK",
+  "sha256": "cb958c43939b3ad23e4d3af0e4c6f915be72b095d9ec2010891df5935f27dbf9",
+  "backend": "sklearn",
+  "sklearn_version": "1.8.0",
+  "numpy_version": "2.3.5",
+  "pandas_version": "2.2.3",
+  "split_boundaries": {
+    "validation_start": "2026-08-16 15:00:00+04:00",
+    "calibration_start": "2026-08-30 15:00:00+04:00",
+    "test_start": "2026-09-13 15:00:00+04:00",
+    "last_test_origin": "2026-09-27 14:00:00+04:00"
+  },
+  "smoke_mode": true,
+  "xgboost_version": null,
+  "selected_sdp1_model": "Ridge_a1",
+  "common_test_origins": 336,
+  "note": "SDP1 causal reproduction, not byte-for-byte historical results; original script preserved separately."
+}

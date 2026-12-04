@@ -1,0 +1,28 @@
+{
+ "title": "EVision v20.2 security detection follow-up — pre-registration (frozen before any unseen-site run)",
+ "registered_utc": "2026-10-28T06:30:00Z",
+ "relationship_to_v20_1": "The v20.1 study (PREREGISTRATION.json) is kept unchanged. Its ACN period and its 7 Norway sites have been revealed, so in v20.2 they are DEVELOPMENT data: candidates may be designed on them, and results on them are never presented as independent validation.",
+ "baseline": "B0 = Isolation Forest Baseline (EVGuard FrozenIsolationForest, refit per site with the original procedure); C2 = v20.1 runtime Contextual Anomaly Detector (seasonal residual). Both are re-run unchanged for comparison.",
+ "candidates": {
+  "D1_persistence": "C2 residual z (signed). Alarm if |z| > tau2 (C2 99th calibration percentile) OR at least 4 of the last 6 scored hours have z of the same sign beyond tau_p, where tau_p is the smallest value on the grid 0.25..6 (step 0.25) whose persistence-only alarm fraction on clean calibration is <= 0.5 %.",
+  "D2_residual_ewma": "e_t = 0.2 * clip(z_t, -5, 5) + 0.8 * e_{t-1} on the C2 residual z. Alarm if |e_t| > h_e (smallest grid value 0.1..10 step 0.05 with calibration alarm fraction <= 0.5 %) OR |z_t| > tau2_half (C2 99.5th calibration percentile).",
+  "D3_residual_cusum": "Two-sided CUSUM on clip(C2 residual z, -5, 5) with k = 0.5; alarm when either side exceeds h (smallest grid value 0.5..50 step 0.5 with calibration alarm fraction <= 0.5 %), that side then resets; OR |z_t| > tau2_half.",
+  "D4_forecast_residual": "EVision's production forecaster (Team1QuantileForecaster) fitted on the TRAINING split only; residual r_t = x_t - P50 of the +1 h forecast issued at t-1 from the observed series (advisory semantics: the forecaster sees every received value). z = r / (1.4826 * MAD of calibration residuals + 0.1 * mean(train)). Alarm if EWMA(lambda 0.2) of clip(z) exceeds h (calibration alarm fraction <= 0.5 %) OR |z| > the 99.5th calibration percentile of |z|."
+ },
+ "semantics": "D1-D3 use the v20.1 enforce replay (a rejected value is excluded from the detector's accepted history); state (persistence window, EWMA, CUSUM) updates on every value that passed the deterministic rules. D4 uses the forecaster on the observed series as stated above.",
+ "splits": "Chronological 60 / 20 / 20 per site (train / clean calibration / test). Thresholds only from calibration. Test values only for scoring.",
+ "development_sites": ["ACN_CALTECH_2", "NORWAY_OSL_S", "NORWAY_BAR_2", "NORWAY_BAR", "NORWAY_OSL_T", "NORWAY_BOD", "NORWAY_ASK", "NORWAY_TRO_R"],
+ "unseen_sites": {
+  "norway": "NORWAY_TRO (the only remaining Norway site with >= 7,000 contiguous hours; never used by any EVision security study)",
+  "urbanev": "UrbanEV per-zone hourly volume (UrbanEV_Hourly_Demand_by_zone_corrected.csv; an estimate from charging duration x pile rating, not metered kWh). Eligible zones: complete contiguous hourly series and non-zero energy in >= 50 % of hours. Selected: the 8 eligible zones with the smallest sha256('evision-v20.2|' + zone) values. Selection uses data-quality criteria and the hash only — no detector output.",
+  "seeds": [404, 505, 606]
+ },
+ "attacks": "As v20.1 fresh-site definitions (scaled to each site's training P90 / mean): signed spike, signed bias, signed drift; 4 separated 24-hour episodes per seed; deterministic rules = negative energy and 2 x training maximum.",
+ "metrics": ["clean false-positive rate (hour level)", "hour-level recall", "false negatives (missed attack hours)", "PRIMARY episode detection = an episode counts as detected only when an alarm fires on an hour where the same detector raises no alarm on the clean counterfactual (pre-registered here; it was a post-hoc metric in v20.1)", "detection delay in hours of that first new alarm (misses kept as misses)", "forecast coverage and contamination with EVision's forecaster under enforce semantics (unseen Norway site and 2 unseen UrbanEV zones, spike and bias)"],
+ "targets": {
+  "per_site_pass": "clean FPR <= 2 % AND primary episode detection >= 90 % spike, >= 50 % drift, >= 50 % bias",
+  "promotion_to_enforce": "only if a candidate passes on >= 75 % of the unseen sites (7 of 9); otherwise ADVISORY",
+  "runtime_choice": "a candidate replaces C2 as the advisory runtime detector only if it passes on more unseen sites than C2 AND its median unseen clean FPR is <= C2's median unseen clean FPR + 0.5 percentage points; otherwise C2 stays"
+ },
+ "honesty_rules": ["No threshold, feature, attack or site is changed after an unseen-site result is seen.", "Misses and false alarms are reported as measured.", "The v20.1 results and the original EVGuard results are kept unchanged."]
+}

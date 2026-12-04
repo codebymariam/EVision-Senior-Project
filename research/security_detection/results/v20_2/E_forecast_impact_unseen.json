@@ -1,0 +1,95 @@
+{
+  "part": "E",
+  "preregistration_sha256": "ebebee6e3f25e2570faef399b4d3e016f03fa6f4fe03752df866534ee1bc30c9",
+  "sites": [
+    "NORWAY_TRO",
+    "URBANEV_TAZ_715",
+    "URBANEV_TAZ_1085"
+  ],
+  "summary": [
+    {
+      "scenario": "signed_bias",
+      "policy": "B0",
+      "coverage": 0.7248910162187967,
+      "contaminated_share": 0.5545269765788793,
+      "runs": 9
+    },
+    {
+      "scenario": "signed_bias",
+      "policy": "C2",
+      "coverage": 0.7181488879676042,
+      "contaminated_share": 0.5974098618702507,
+      "runs": 9
+    },
+    {
+      "scenario": "signed_bias",
+      "policy": "D1",
+      "coverage": 0.6167615171044862,
+      "contaminated_share": 0.5913499987634953,
+      "runs": 9
+    },
+    {
+      "scenario": "signed_bias",
+      "policy": "D2",
+      "coverage": 0.6663324916142163,
+      "contaminated_share": 0.5296451871343947,
+      "runs": 9
+    },
+    {
+      "scenario": "signed_bias",
+      "policy": "D3",
+      "coverage": 0.8998454754456715,
+      "contaminated_share": 0.5665243359268727,
+      "runs": 9
+    },
+    {
+      "scenario": "signed_bias",
+      "policy": "rules_only",
+      "coverage": 1.0,
+      "contaminated_share": 0.5839407530245355,
+      "runs": 9
+    },
+    {
+      "scenario": "signed_spike",
+      "policy": "B0",
+      "coverage": 0.33499038932649905,
+      "contaminated_share": 0.08132534769022372,
+      "runs": 9
+    },
+    {
+      "scenario": "signed_spike",
+      "policy": "C2",
+      "coverage": 0.280115746847741,
+      "contaminated_share": 0.0041915041295286755,
+      "runs": 9
+    },
+    {
+      "scenario": "signed_spike",
+      "policy": "D1",
+      "coverage": 0.2185743539491702,
+      "contaminated_share": 0.00028935185185185184,
+      "runs": 9
+    },
+    {
+      "scenario": "signed_spike",
+      "policy": "D2",
+      "coverage": 0.28007889546351084,
+      "contaminated_share": 0.002407192753276542,
+      "runs": 9
+    },
+    {
+      "scenario": "signed_spike",
+      "policy": "D3",
+      "coverage": 0.36368756726424534,
+      "contaminated_share": 0.004880966631514837,
+      "runs": 9
+    },
+    {
+      "scenario": "signed_spike",
+      "policy": "rules_only",
+      "coverage": 0.6481262327416174,
+      "contaminated_share": 0.2942475413702624,
+      "runs": 9
+    }
+  ]
+}

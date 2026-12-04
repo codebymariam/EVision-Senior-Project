@@ -1,0 +1,76 @@
+{
+  "part": "A",
+  "environment": {
+    "python": "3.13.16",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0"
+  },
+  "threshold_reproduced": -0.6158729780334609,
+  "threshold_mohammed": -0.615872978033461,
+  "clean_fp_reproduced": 111,
+  "clean_fp_mohammed": 111,
+  "clean_samples": 1206,
+  "clean_fpr_reproduced": 0.09203980099502487,
+  "clean_fpr_mohammed": 0.09203980099502487,
+  "gate_allow_source_intervals": 570,
+  "gate_allow_fraction_of_1206": 0.472636815920398,
+  "seed_summary_comparison": [
+    {
+      "scenario": "signed_bias",
+      "mode": "rules_only",
+      "recall_mean_reproduced": 0.0,
+      "recall_mean_mohammed": 0.0,
+      "new_alert_fraction_reproduced": 0.0,
+      "new_alert_fraction_mohammed": 0.0,
+      "identical": true
+    },
+    {
+      "scenario": "signed_bias",
+      "mode": "rules_if",
+      "recall_mean_reproduced": 0.041666666666666664,
+      "recall_mean_mohammed": 0.041666666666666664,
+      "new_alert_fraction_reproduced": 0.0,
+      "new_alert_fraction_mohammed": 0.0,
+      "identical": true
+    },
+    {
+      "scenario": "signed_drift",
+      "mode": "rules_only",
+      "recall_mean_reproduced": 0.0,
+      "recall_mean_mohammed": 0.0,
+      "new_alert_fraction_reproduced": 0.0,
+      "new_alert_fraction_mohammed": 0.0,
+      "identical": true
+    },
+    {
+      "scenario": "signed_drift",
+      "mode": "rules_if",
+      "recall_mean_reproduced": 0.04513888888888889,
+      "recall_mean_mohammed": 0.04513888888888889,
+      "new_alert_fraction_reproduced": 0.0,
+      "new_alert_fraction_mohammed": 0.0,
+      "identical": true
+    },
+    {
+      "scenario": "signed_spike",
+      "mode": "rules_only",
+      "recall_mean_reproduced": 0.0,
+      "recall_mean_mohammed": 0.0,
+      "new_alert_fraction_reproduced": 0.0,
+      "new_alert_fraction_mohammed": 0.0,
+      "identical": true
+    },
+    {
+      "scenario": "signed_spike",
+      "mode": "rules_if",
+      "recall_mean_reproduced": 0.010416666666666666,
+      "recall_mean_mohammed": 0.010416666666666666,
+      "new_alert_fraction_reproduced": 0.010416666666666666,
+      "new_alert_fraction_mohammed": 0.010416666666666666,
+      "identical": true
+    }
+  ],
+  "all_identical": true,
+  "elapsed_s": 142.2,
+  "note": "Run with Mohammed's unmodified experiments.replay_run / add_clean_counterfactual / seed_summary in EVision's Python environment. His saved results under contrib/ are not modified."
+}

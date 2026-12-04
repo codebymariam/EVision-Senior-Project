@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "policy_horizon_groups": 12,
+  "checks": "MAE, RMSE, sMAPE, interval coverage/width, interval order, calibration timing, latest-target availability, synthetic labels"
+}

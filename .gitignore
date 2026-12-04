@@ -1,0 +1,39 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+var/team1_simulator/
+optimization_method_comparison.csv
+optimization_sensitivity.csv
+.runtime/
+logs/
+var/exports/
+var/security/
+var/mall/
+tests/ios_swift_decode/fixtures/
+tests/ios_swift_decode/.decodetest
+
+# Smappee credentials stay in .env; runtime measurements are local only.
+config/smappee.json
+var/smappee/
+
+# Public distribution: never commit private campus inputs or generated output.
+data/ku/
+research/ku_transfer/derived/
+research/ku_transfer/results/
+.env.*
+!.env.example
+*.log
+*.sqlite*
+*.db
+*.pem
+*.key
+*.p12
+*.mobileprovision
+.DS_Store
+xcuserdata/
+DerivedData/
+
+# Obtain the original third-party archive directly from its publisher.
+data/historical/jiaxing_ev_charging/Dataset.zip

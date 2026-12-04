@@ -1,0 +1,108 @@
+{
+  "version": "2026-10-07",
+  "note": "Infrastructure profiles used by Team 2 planning. Each field carries its own evidence class. SCENARIO profiles are research assumptions, never verified physical infrastructure.",
+  "profiles": [
+    {
+      "profile_id": "RESEARCH_SCENARIO_8x22KW",
+      "tenant": "OTHERCOMPANY",
+      "display_name": "Research scenario \u2014 8 \u00d7 22 kW",
+      "infrastructure_evidence_type": "SCENARIO",
+      "evidence_scope": "Research assumption for a planning experiment; not the infrastructure of any ACN, UrbanEV or simulator site.",
+      "current_chargers": 8,
+      "charger_rated_kw": 22.0,
+      "availability_factor": 1.0,
+      "max_additional_chargers": 8,
+      "feeder_limit_kw": null,
+      "fields": {
+        "charger_inventory": {
+          "status": "SCENARIO",
+          "detail": "Assumed 8 chargers."
+        },
+        "rated_power": {
+          "status": "SCENARIO",
+          "detail": "Assumed 22 kW per charger."
+        },
+        "availability_factor": {
+          "status": "ILLUSTRATIVE",
+          "detail": "1.0 = every charger available for the whole hour (optimistic)."
+        },
+        "feeder_or_transformer_limit": {
+          "status": "UNKNOWN",
+          "detail": "No feeder constraint applied."
+        },
+        "capital_cost": {
+          "status": "SENSITIVITY",
+          "detail": "Normalized units supplied per run."
+        }
+      }
+    },
+    {
+      "profile_id": "RESEARCH_SCENARIO_2x11KW",
+      "tenant": "OTHERCOMPANY",
+      "display_name": "Research scenario \u2014 2 \u00d7 11 kW",
+      "infrastructure_evidence_type": "SCENARIO",
+      "evidence_scope": "Small research assumption, useful with simulator-scale hourly energy (single-digit kWh).",
+      "current_chargers": 2,
+      "charger_rated_kw": 11.0,
+      "availability_factor": 0.8,
+      "max_additional_chargers": 6,
+      "feeder_limit_kw": null,
+      "fields": {
+        "charger_inventory": {
+          "status": "SCENARIO",
+          "detail": "Assumed 2 chargers."
+        },
+        "rated_power": {
+          "status": "SCENARIO",
+          "detail": "Assumed 11 kW per charger."
+        },
+        "availability_factor": {
+          "status": "ILLUSTRATIVE",
+          "detail": "0.8 = 80% effective availability within the hour."
+        },
+        "feeder_or_transformer_limit": {
+          "status": "UNKNOWN",
+          "detail": "No feeder constraint applied."
+        },
+        "capital_cost": {
+          "status": "SENSITIVITY",
+          "detail": "Normalized units supplied per run."
+        }
+      }
+    },
+    {
+      "profile_id": "RESEARCH_SCENARIO_4x7KW_FEEDER50",
+      "tenant": "OTHERCOMPANY",
+      "display_name": "Research scenario \u2014 4 \u00d7 7.4 kW, 50 kW feeder",
+      "infrastructure_evidence_type": "SCENARIO",
+      "evidence_scope": "Demonstrates a declared (assumed) feeder constraint and visible infeasibility.",
+      "current_chargers": 4,
+      "charger_rated_kw": 7.4,
+      "availability_factor": 0.9,
+      "max_additional_chargers": 6,
+      "feeder_limit_kw": 50.0,
+      "fields": {
+        "charger_inventory": {
+          "status": "SCENARIO",
+          "detail": "Assumed 4 chargers."
+        },
+        "rated_power": {
+          "status": "SCENARIO",
+          "detail": "Assumed 7.4 kW per charger."
+        },
+        "availability_factor": {
+          "status": "ILLUSTRATIVE",
+          "detail": "0.9 effective availability."
+        },
+        "feeder_or_transformer_limit": {
+          "status": "SCENARIO",
+          "detail": "Assumed 50 kW nameplate design limit; base load not modeled."
+        },
+        "capital_cost": {
+          "status": "SENSITIVITY",
+          "detail": "Normalized units supplied per run."
+        }
+      }
+    }
+  ]
+}

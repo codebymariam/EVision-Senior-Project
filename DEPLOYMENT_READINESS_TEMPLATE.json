@@ -1,0 +1,55 @@
+{
+  "databases": {
+    "KU_DATABASE_URL": {
+      "configured": false,
+      "state": "not_configured"
+    },
+    "OTHERCOMPANY_DATABASE_URL": {
+      "configured": false,
+      "state": "not_configured"
+    },
+    "PLATFORM_DATABASE_URL": {
+      "configured": false,
+      "state": "not_configured"
+    },
+    "MALL_HISTORY_DATABASE_URL": {
+      "configured": false,
+      "state": "not_configured"
+    },
+    "BUS_STATION_DATABASE_URL": {
+      "configured": false,
+      "state": "not_configured"
+    },
+    "GOV_AGENCY_DATABASE_URL": {
+      "configured": false,
+      "state": "not_configured"
+    },
+    "SECURITY_DATABASE_URL": {
+      "configured": false,
+      "state": "not_configured"
+    }
+  },
+  "smappee": {
+    "MAIN": {
+      "credentials_configured": false,
+      "mapping_confirmed": false,
+      "state": "not_configured",
+      "physical_commissioning_verified": false
+    },
+    "SAN": {
+      "credentials_configured": false,
+      "mapping_confirmed": false,
+      "state": "not_configured",
+      "physical_commissioning_verified": false
+    }
+  },
+  "signing": {
+    "valid_identities": 0,
+    "physical_device_install_verified": false
+  },
+  "notes": [
+    "Use scripts/smappee_setup.py to inspect authorized service locations after configuring real credentials.",
+    "Reachable databases do not prove that physical meters or device signing are commissioned.",
+    "The forecast journal worker runs while the backend is running, even if the iOS app is closed."
+  ]
+}

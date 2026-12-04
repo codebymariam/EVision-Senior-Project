@@ -1,0 +1,17 @@
+{
+  "enabled": false,
+  "campuses": {
+    "MAIN": {
+      "service_location_id": null,
+      "coverage_confirmed": false,
+      "timestamp_convention_confirmed": false,
+      "circuits": []
+    },
+    "SAN": {
+      "service_location_id": null,
+      "coverage_confirmed": false,
+      "timestamp_convention_confirmed": false,
+      "circuits": []
+    }
+  }
+}

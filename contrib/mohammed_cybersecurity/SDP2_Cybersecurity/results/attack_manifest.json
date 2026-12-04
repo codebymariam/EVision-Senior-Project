@@ -1,0 +1,492 @@
+[
+  {
+    "scenario": "clean",
+    "seed": 11,
+    "episodes": []
+  },
+  {
+    "scenario": "benign_retry",
+    "seed": 11,
+    "episodes": []
+  },
+  {
+    "scenario": "fake_device",
+    "seed": 11,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "start_index": 226,
+        "end_index": 249,
+        "length": 24
+      },
+      {
+        "episode_id": 2,
+        "start_index": 655,
+        "end_index": 678,
+        "length": 24
+      },
+      {
+        "episode_id": 3,
+        "start_index": 776,
+        "end_index": 799,
+        "length": 24
+      },
+      {
+        "episode_id": 4,
+        "start_index": 989,
+        "end_index": 1012,
+        "length": 24
+      }
+    ]
+  },
+  {
+    "scenario": "unsigned_tamper",
+    "seed": 11,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "start_index": 226,
+        "end_index": 249,
+        "length": 24
+      },
+      {
+        "episode_id": 2,
+        "start_index": 655,
+        "end_index": 678,
+        "length": 24
+      },
+      {
+        "episode_id": 3,
+        "start_index": 776,
+        "end_index": 799,
+        "length": 24
+      },
+      {
+        "episode_id": 4,
+        "start_index": 989,
+        "end_index": 1012,
+        "length": 24
+      }
+    ]
+  },
+  {
+    "scenario": "replay",
+    "seed": 11,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "start_index": 226,
+        "end_index": 249,
+        "length": 24
+      },
+      {
+        "episode_id": 2,
+        "start_index": 655,
+        "end_index": 678,
+        "length": 24
+      },
+      {
+        "episode_id": 3,
+        "start_index": 776,
+        "end_index": 799,
+        "length": 24
+      },
+      {
+        "episode_id": 4,
+        "start_index": 989,
+        "end_index": 1012,
+        "length": 24
+      }
+    ]
+  },
+  {
+    "scenario": "stale_timestamp",
+    "seed": 11,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "start_index": 226,
+        "end_index": 249,
+        "length": 24
+      },
+      {
+        "episode_id": 2,
+        "start_index": 655,
+        "end_index": 678,
+        "length": 24
+      },
+      {
+        "episode_id": 3,
+        "start_index": 776,
+        "end_index": 799,
+        "length": 24
+      },
+      {
+        "episode_id": 4,
+        "start_index": 989,
+        "end_index": 1012,
+        "length": 24
+      }
+    ]
+  },
+  {
+    "scenario": "future_timestamp",
+    "seed": 11,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "start_index": 226,
+        "end_index": 249,
+        "length": 24
+      },
+      {
+        "episode_id": 2,
+        "start_index": 655,
+        "end_index": 678,
+        "length": 24
+      },
+      {
+        "episode_id": 3,
+        "start_index": 776,
+        "end_index": 799,
+        "length": 24
+      },
+      {
+        "episode_id": 4,
+        "start_index": 989,
+        "end_index": 1012,
+        "length": 24
+      }
+    ]
+  },
+  {
+    "scenario": "source_timestamp_reverse",
+    "seed": 11,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "start_index": 226,
+        "end_index": 249,
+        "length": 24
+      },
+      {
+        "episode_id": 2,
+        "start_index": 655,
+        "end_index": 678,
+        "length": 24
+      },
+      {
+        "episode_id": 3,
+        "start_index": 776,
+        "end_index": 799,
+        "length": 24
+      },
+      {
+        "episode_id": 4,
+        "start_index": 989,
+        "end_index": 1012,
+        "length": 24
+      }
+    ]
+  },
+  {
+    "scenario": "signed_negative",
+    "seed": 11,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "start_index": 226,
+        "end_index": 249,
+        "length": 24
+      },
+      {
+        "episode_id": 2,
+        "start_index": 655,
+        "end_index": 678,
+        "length": 24
+      },
+      {
+        "episode_id": 3,
+        "start_index": 776,
+        "end_index": 799,
+        "length": 24
+      },
+      {
+        "episode_id": 4,
+        "start_index": 989,
+        "end_index": 1012,
+        "length": 24
+      }
+    ]
+  },
+  {
+    "scenario": "signed_spike",
+    "seed": 11,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "start_index": 226,
+        "end_index": 249,
+        "length": 24
+      },
+      {
+        "episode_id": 2,
+        "start_index": 655,
+        "end_index": 678,
+        "length": 24
+      },
+      {
+        "episode_id": 3,
+        "start_index": 776,
+        "end_index": 799,
+        "length": 24
+      },
+      {
+        "episode_id": 4,
+        "start_index": 989,
+        "end_index": 1012,
+        "length": 24
+      }
+    ]
+  },
+  {
+    "scenario": "signed_spike",
+    "seed": 29,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "start_index": 420,
+        "end_index": 443,
+        "length": 24
+      },
+      {
+        "episode_id": 2,
+        "start_index": 586,
+        "end_index": 609,
+        "length": 24
+      },
+      {
+        "episode_id": 3,
+        "start_index": 671,
+        "end_index": 694,
+        "length": 24
+      },
+      {
+        "episode_id": 4,
+        "start_index": 1057,
+        "end_index": 1080,
+        "length": 24
+      }
+    ]
+  },
+  {
+    "scenario": "signed_spike",
+    "seed": 47,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "start_index": 186,
+        "end_index": 209,
+        "length": 24
+      },
+      {
+        "episode_id": 2,
+        "start_index": 430,
+        "end_index": 453,
+        "length": 24
+      },
+      {
+        "episode_id": 3,
+        "start_index": 655,
+        "end_index": 678,
+        "length": 24
+      },
+      {
+        "episode_id": 4,
+        "start_index": 1081,
+        "end_index": 1104,
+        "length": 24
+      }
+    ]
+  },
+  {
+    "scenario": "signed_bias",
+    "seed": 11,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "start_index": 226,
+        "end_index": 249,
+        "length": 24
+      },
+      {
+        "episode_id": 2,
+        "start_index": 655,
+        "end_index": 678,
+        "length": 24
+      },
+      {
+        "episode_id": 3,
+        "start_index": 776,
+        "end_index": 799,
+        "length": 24
+      },
+      {
+        "episode_id": 4,
+        "start_index": 989,
+        "end_index": 1012,
+        "length": 24
+      }
+    ]
+  },
+  {
+    "scenario": "signed_bias",
+    "seed": 29,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "start_index": 420,
+        "end_index": 443,
+        "length": 24
+      },
+      {
+        "episode_id": 2,
+        "start_index": 586,
+        "end_index": 609,
+        "length": 24
+      },
+      {
+        "episode_id": 3,
+        "start_index": 671,
+        "end_index": 694,
+        "length": 24
+      },
+      {
+        "episode_id": 4,
+        "start_index": 1057,
+        "end_index": 1080,
+        "length": 24
+      }
+    ]
+  },
+  {
+    "scenario": "signed_bias",
+    "seed": 47,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "start_index": 186,
+        "end_index": 209,
+        "length": 24
+      },
+      {
+        "episode_id": 2,
+        "start_index": 430,
+        "end_index": 453,
+        "length": 24
+      },
+      {
+        "episode_id": 3,
+        "start_index": 655,
+        "end_index": 678,
+        "length": 24
+      },
+      {
+        "episode_id": 4,
+        "start_index": 1081,
+        "end_index": 1104,
+        "length": 24
+      }
+    ]
+  },
+  {
+    "scenario": "signed_drift",
+    "seed": 11,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "start_index": 226,
+        "end_index": 249,
+        "length": 24
+      },
+      {
+        "episode_id": 2,
+        "start_index": 655,
+        "end_index": 678,
+        "length": 24
+      },
+      {
+        "episode_id": 3,
+        "start_index": 776,
+        "end_index": 799,
+        "length": 24
+      },
+      {
+        "episode_id": 4,
+        "start_index": 989,
+        "end_index": 1012,
+        "length": 24
+      }
+    ]
+  },
+  {
+    "scenario": "signed_drift",
+    "seed": 29,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "start_index": 420,
+        "end_index": 443,
+        "length": 24
+      },
+      {
+        "episode_id": 2,
+        "start_index": 586,
+        "end_index": 609,
+        "length": 24
+      },
+      {
+        "episode_id": 3,
+        "start_index": 671,
+        "end_index": 694,
+        "length": 24
+      },
+      {
+        "episode_id": 4,
+        "start_index": 1057,
+        "end_index": 1080,
+        "length": 24
+      }
+    ]
+  },
+  {
+    "scenario": "signed_drift",
+    "seed": 47,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "start_index": 186,
+        "end_index": 209,
+        "length": 24
+      },
+      {
+        "episode_id": 2,
+        "start_index": 430,
+        "end_index": 453,
+        "length": 24
+      },
+      {
+        "episode_id": 3,
+        "start_index": 655,
+        "end_index": 678,
+        "length": 24
+      },
+      {
+        "episode_id": 4,
+        "start_index": 1081,
+        "end_index": 1104,
+        "length": 24
+      }
+    ]
+  }
+]

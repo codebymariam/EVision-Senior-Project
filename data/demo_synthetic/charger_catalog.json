@@ -1,0 +1,122 @@
+[
+  {
+    "device_id": "EV-ENG-01",
+    "site_id": "KU_ENGINEERING",
+    "location_name": "Engineering Building Parking",
+    "rated_power_kw": 22,
+    "usage_pattern": "Weekday daytime / classes & labs",
+    "baseline_sessions_per_day": 3.5,
+    "annual_growth_assumption": 0.11,
+    "typical_peak_hour": 11,
+    "weekend_multiplier": 0.35,
+    "typical_session_energy_kwh": 15
+  },
+  {
+    "device_id": "EV-LIB-02",
+    "site_id": "KU_LIBRARY",
+    "location_name": "Library Parking",
+    "rated_power_kw": 11,
+    "usage_pattern": "Afternoon + evening / study demand",
+    "baseline_sessions_per_day": 2.7,
+    "annual_growth_assumption": 0.09,
+    "typical_peak_hour": 16.5,
+    "weekend_multiplier": 0.7,
+    "typical_session_energy_kwh": 13
+  },
+  {
+    "device_id": "EV-STU-03",
+    "site_id": "KU_STUDENT_CENTER",
+    "location_name": "Student Center Parking",
+    "rated_power_kw": 22,
+    "usage_pattern": "Afternoon / social & dining",
+    "baseline_sessions_per_day": 2.8,
+    "annual_growth_assumption": 0.12,
+    "typical_peak_hour": 14,
+    "weekend_multiplier": 0.65,
+    "typical_session_energy_kwh": 14.5
+  },
+  {
+    "device_id": "EV-FAC-04",
+    "site_id": "KU_FACULTY",
+    "location_name": "Faculty & Staff Parking",
+    "rated_power_kw": 11,
+    "usage_pattern": "Early weekday arrivals / long dwell",
+    "baseline_sessions_per_day": 3.1,
+    "annual_growth_assumption": 0.07,
+    "typical_peak_hour": 8.5,
+    "weekend_multiplier": 0.12,
+    "typical_session_energy_kwh": 17.5
+  },
+  {
+    "device_id": "EV-ADM-05",
+    "site_id": "KU_ADMIN",
+    "location_name": "Administration Building Parking",
+    "rated_power_kw": 7.4,
+    "usage_pattern": "Office-hours / stable weekday demand",
+    "baseline_sessions_per_day": 1.9,
+    "annual_growth_assumption": 0.06,
+    "typical_peak_hour": 9.5,
+    "weekend_multiplier": 0.1,
+    "typical_session_energy_kwh": 11
+  },
+  {
+    "device_id": "EV-SPT-06",
+    "site_id": "KU_SPORTS",
+    "location_name": "Sports Center Parking",
+    "rated_power_kw": 22,
+    "usage_pattern": "Late afternoon + evening / event spikes",
+    "baseline_sessions_per_day": 1.7,
+    "annual_growth_assumption": 0.14,
+    "typical_peak_hour": 18,
+    "weekend_multiplier": 1.1,
+    "typical_session_energy_kwh": 16
+  },
+  {
+    "device_id": "EV-RSC-07",
+    "site_id": "KU_RESEARCH",
+    "location_name": "Research Center Parking",
+    "rated_power_kw": 22,
+    "usage_pattern": "Weekday research / slightly later arrivals",
+    "baseline_sessions_per_day": 2.3,
+    "annual_growth_assumption": 0.1,
+    "typical_peak_hour": 10.5,
+    "weekend_multiplier": 0.3,
+    "typical_session_energy_kwh": 18.5
+  },
+  {
+    "device_id": "EV-RES-08",
+    "site_id": "KU_RESIDENCE",
+    "location_name": "Student Residence Parking",
+    "rated_power_kw": 11,
+    "usage_pattern": "Evening + overnight / high weekend use",
+    "baseline_sessions_per_day": 2.4,
+    "annual_growth_assumption": 0.13,
+    "typical_peak_hour": 20.5,
+    "weekend_multiplier": 1.2,
+    "typical_session_energy_kwh": 20
+  },
+  {
+    "device_id": "EV-INN-09",
+    "site_id": "KU_INNOVATION",
+    "location_name": "Innovation Hub Parking",
+    "rated_power_kw": 22,
+    "usage_pattern": "Mixed daytime / fastest demand growth",
+    "baseline_sessions_per_day": 1.5,
+    "annual_growth_assumption": 0.16,
+    "typical_peak_hour": 12,
+    "weekend_multiplier": 0.45,
+    "typical_session_energy_kwh": 15.5
+  },
+  {
+    "device_id": "EV-VIS-10",
+    "site_id": "KU_VISITOR",
+    "location_name": "Visitor & Events Parking",
+    "rated_power_kw": 7.4,
+    "usage_pattern": "Irregular visitor pattern / event-driven",
+    "baseline_sessions_per_day": 1.1,
+    "annual_growth_assumption": 0.08,
+    "typical_peak_hour": 13.5,
+    "weekend_multiplier": 0.8,
+    "typical_session_energy_kwh": 9.5
+  }
+]

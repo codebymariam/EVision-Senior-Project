@@ -1,0 +1,47 @@
+[
+  {
+    "origin": "2026-09-28 14:00:00+04:00",
+    "target_hour_end": "2026-09-28 15:00:00+04:00",
+    "horizon": 1,
+    "P10_kWh": 2.3627833023645968,
+    "P50_kWh": 8.207414105847773,
+    "P90_kWh": 10.335763668760833,
+    "lower80_kWh": 2.347965692746846,
+    "upper80_kWh": 10.350581278378584,
+    "backend": "sklearn",
+    "data_kind": "SYNTHETIC_LOGGER_SOFTWARE_CHECK",
+    "calibration": "chronological widening-only CQR; empirical coverage must be checked",
+    "last_fit_target": "2026-09-14 13:00:00+04:00",
+    "last_calibration_target": "2026-09-28 14:00:00+04:00"
+  },
+  {
+    "origin": "2026-09-28 14:00:00+04:00",
+    "target_hour_end": "2026-09-28 20:00:00+04:00",
+    "horizon": 6,
+    "P10_kWh": 1.974457477127802,
+    "P50_kWh": 4.513510452486714,
+    "P90_kWh": 6.781033599185159,
+    "lower80_kWh": 1.974457477127802,
+    "upper80_kWh": 6.781033599185159,
+    "backend": "sklearn",
+    "data_kind": "SYNTHETIC_LOGGER_SOFTWARE_CHECK",
+    "calibration": "chronological widening-only CQR; empirical coverage must be checked",
+    "last_fit_target": "2026-09-14 13:00:00+04:00",
+    "last_calibration_target": "2026-09-28 14:00:00+04:00"
+  },
+  {
+    "origin": "2026-09-28 14:00:00+04:00",
+    "target_hour_end": "2026-09-29 14:00:00+04:00",
+    "horizon": 24,
+    "P10_kWh": 2.7957880840419,
+    "P50_kWh": 7.973776960764432,
+    "P90_kWh": 10.440759470551182,
+    "lower80_kWh": 2.7957880840419,
+    "upper80_kWh": 10.440759470551182,
+    "backend": "sklearn",
+    "data_kind": "SYNTHETIC_LOGGER_SOFTWARE_CHECK",
+    "calibration": "chronological widening-only CQR; empirical coverage must be checked",
+    "last_fit_target": "2026-09-14 13:00:00+04:00",
+    "last_calibration_target": "2026-09-28 14:00:00+04:00"
+  }
+]

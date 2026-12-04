@@ -1,0 +1,49 @@
+{
+  "policy_version": "if-calendar-v1",
+  "feature_schema": [
+    "log1p_energy_kwh",
+    "sin_hour",
+    "cos_hour",
+    "sin_weekday",
+    "cos_weekday"
+  ],
+  "model_seed": 17,
+  "n_estimators": 160,
+  "max_samples": 256,
+  "sklearn_version": "1.9.1",
+  "validation_tail": 0.01,
+  "threshold": -0.615872978033461,
+  "calibration_observed_fpr": 0.01077943615257048,
+  "train_rows": 3618,
+  "calibration_rows": 1206,
+  "train_start": "2018-04-25T04:00:00+00:00",
+  "train_end": "2018-09-22T21:00:00+00:00",
+  "calibration_start": "2018-09-22T22:00:00+00:00",
+  "calibration_end": "2018-11-12T03:00:00+00:00",
+  "threshold_candidates": [
+    {
+      "validation_tail": 0.005,
+      "threshold": -0.6200891032479301
+    },
+    {
+      "validation_tail": 0.01,
+      "threshold": -0.615872978033461
+    },
+    {
+      "validation_tail": 0.02,
+      "threshold": -0.6066570335665717
+    },
+    {
+      "validation_tail": 0.05,
+      "threshold": -0.5810443300021271
+    }
+  ],
+  "score_interpretation": "Lower score_samples values are more unusual; not malicious probability.",
+  "trust_policy": "100 for statistically ordinary valid packets; 40 if score<threshold. Hard rule failures override this policy with zero.",
+  "frozen": true,
+  "future_or_attack_data_used": false,
+  "test_start": "2018-11-12T04:00:00+00:00",
+  "test_end": "2019-01-01T09:00:00+00:00",
+  "test_rows": 1206,
+  "input_sha256": "ffcc763a01d7c8de37e77dba7c70401d1d1f4509d87bc5ea9ee5647022e070b7"
+}

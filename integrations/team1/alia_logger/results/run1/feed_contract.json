@@ -1,0 +1,25 @@
+{
+  "data_kind": "SYNTHETIC_LOGGER_SOFTWARE_CHECK",
+  "contributor": "Alia: unchanged source generator",
+  "adapter": "Explicit completed-hour contract and fixed-start replay; no source file edits",
+  "timestamp_convention": "interval_end",
+  "timestamp_timezone": "UTC explicit offset",
+  "profile_and_forecast_timezone": "Asia/Dubai; chosen simulation setting, not verified Norway clock",
+  "units": "kWh per completed hour",
+  "starting_interval_end": "2026-06-20T09:00:00+00:00",
+  "as_of": "2026-09-28T10:37:00+00:00",
+  "initial_rows": 2400,
+  "final_rows": 2402,
+  "availability": "assumed instantaneous at interval end",
+  "initial_drift": 0,
+  "peak_scale_kwh": 9.5,
+  "peak_is_capacity": false,
+  "model_mode": "smoke: 30 boosting iterations, reduced candidate set",
+  "validation_calibration_test_days_each": 14,
+  "limits": [
+    "No real KU demand accuracy claim",
+    "No verified fault precision/recall",
+    "No continuous service, automatic retraining or dashboard connection",
+    "No Monitor/Invest decision validated by this test"
+  ]
+}

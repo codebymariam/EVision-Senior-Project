@@ -1,0 +1,44 @@
+{
+  "title": "EVision v20.1 security detection study — pre-registration (frozen before any fresh-holdout run)",
+  "registered_utc": "2026-10-27T18:30:00Z",
+  "registered_by": "EVision integration (assisted), building on Mohammed's EVGuard baseline",
+  "baseline": {
+    "name": "B0_isolation_forest",
+    "definition": "Mohammed's FrozenIsolationForest exactly as delivered (5 features: log1p energy, sin/cos hour, sin/cos weekday; 160 trees; max_samples 256; seed 17; threshold = 1% lower tail of clean calibration score_samples). Refit per site with his procedure; his ACN result is reproduced, not replaced."
+  },
+  "candidates": {
+    "C1_contextual_robust_z": "Hour-of-week (168 bins) median and MAD of clean training values; bins with < 4 values use the hour-of-day pool. Scale = 1.4826*MAD + 0.1*mean(train). z = (x - median)/scale. Alarm if |z| > tau1, tau1 = 99th percentile of |z| on clean calibration (nominal 1% tail).",
+    "C2_seasonal_residual": "Expected e_t = median of the available values {x[t-24], x[t-168], C1 median of the bin} using ACCEPTED history only (missing or rejected values are skipped, never zero-filled). Residual r = x - e; scale = 1.4826*MAD(r on training) + 0.1*mean(train). Alarm if |r/scale| > tau2 = 99th percentile on clean calibration.",
+    "C3_two_sided_cusum": "u_t = clip(C1 z_t, -5, 5). S+ = max(0, S+ + u - 0.5), S- = max(0, S- - u - 0.5); alarm when S+ > h or S- > h, then that side resets to 0. h = smallest value of the grid 0.5..50 (step 0.5) whose alarm-hour fraction on clean calibration is <= 1%. State updates with every authenticated value that passed the deterministic rules; the reference (training median/MAD) is never updated.",
+    "C4_union": "Alarm if C1 (calibrated at a 0.5% tail) OR C3 (calibrated to <= 0.5% alarm hours) alarms."
+  },
+  "splits": "Per site, chronological 60/20/20 (train / clean calibration / test) on the complete hourly series, exactly like Mohammed's split. Thresholds come only from calibration; test values are used only for scoring.",
+  "development_data": "Mohammed's ACN CALTECH_2 series and his 1,206-hour test period. That test period has already been revealed, so results on it are labelled DEVELOPMENT, not independent validation. Attacks there use Mohammed's exact definitions and seeds 11, 29, 47.",
+  "fresh_holdouts": {
+    "dataset": "Norway corrected hourly demand (research/ku_transfer/inputs/Norway_Hourly_Demand_corrected.csv), never used by Mohammed's study",
+    "sites": ["OSL_S", "BAR_2", "BAR", "OSL_T", "BOD", "ASK", "TRO_R"],
+    "selection_rule": "all Norway sites with at least 9,000 contiguous hours; chosen before any detector was run on them",
+    "seeds": [101, 202, 303]
+  },
+  "attacks_fresh": {
+    "episodes": "Mohammed's design: 4 separated 24-hour episodes per seed in the test period (>= 48 clean hours apart)",
+    "signed_spike": "x + U(1.375, 2.75) * P90(train)  [Mohammed's 70-140 kWh divided by ACN train P90 50.90 kWh]",
+    "signed_bias": "x * 1.15 + 0.0405 * mean(train)  [Mohammed's +1 kWh / ACN train mean 24.70]",
+    "signed_drift": "x * (1 + 0.45 f) + 0.081 * mean(train) * f, f = position in episode (1/24 .. 1)",
+    "deterministic_rules": "negative energy and an illustrative limit of 2 x training maximum (Mohammed's 500 kWh cap is ACN-specific). Rules-only results are reported separately."
+  },
+  "metrics": ["clean false-positive rate (hour level)", "recall per attack (hour level)", "new-alert fraction vs the clean counterfactual", "episode detection rate", "detection delay in hours (misses kept as misses)", "forecast coverage and error with EVision's forecaster (impact study)"],
+  "operating_targets": {
+    "per_site_pass": "clean FPR <= 2% AND episode detection >= 90% for spike, >= 50% for drift, >= 50% for bias",
+    "promotion_to_enforce": "a candidate may be used to QUARANTINE readings only if it passes on at least 6 of the 7 fresh sites; otherwise it stays ADVISORY (flag for review, value accepted)",
+    "selection_of_runtime_advisory_detector": "among candidates, the one passing on the most fresh sites; ties broken by lower median clean FPR. If none passes anywhere, the runtime advisory detector is C1 (simplest), labelled UNVALIDATED."
+  },
+  "forecast_impact_study": {
+    "forecaster": "EVision's production forecaster app.team1_simulator_forecast.Team1QuantileForecaster (direct quantile GBM + CQR), fitted once on clean pre-test history, applied to each policy's accepted inputs at every test origin",
+    "decision": "EVision's target_hour_awareness rule (app.site_optimizer) with an illustrative capacity, plus the one-hour CVaR research demonstration's best added chargers",
+    "datasets": ["ACN CALTECH_2 (development, Mohammed's attack manifest seeds 11/29/47)", "Norway OSL_S and TRO_R (fresh, seeds 101/202/303)"],
+    "policies": ["clean_reference", "no_defense", "rules_only", "rules_if (enforce)", "rules_best_candidate (enforce)", "strict 24 h gate on rules_if (Mohammed)"],
+    "reported": "coverage, MAE / interval coverage on common targets, decision changes vs clean reference"
+  },
+  "honesty_rules": ["No threshold, feature or attack is changed after a fresh-holdout result is seen.", "Misses and false alarms are reported as measured.", "Mohammed's original results are reproduced and kept unchanged."]
+}

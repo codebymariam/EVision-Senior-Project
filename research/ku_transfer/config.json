@@ -1,0 +1,115 @@
+{
+  "study": "Public research-method configuration; campus inputs and measured results are not distributed",
+  "version": "public-methods-1.0",
+  "inputs": {
+    "ku_monthly": "data/ku/ku_monthly_facilities.csv",
+    "norway_hourly": "research/ku_transfer/inputs/Norway_Hourly_Demand_corrected.csv"
+  },
+  "data_rules": {
+    "main_meter_active_from": {},
+    "main_active_reason": "Private campus operating history omitted.",
+    "norway_complete_month": "every hour of the calendar month present in the hourly file (partial first/last months dropped)",
+    "norway_min_complete_months": 12,
+    "target_unit": "kWh per calendar month; methods work in kWh per day and multiply by the target month's days"
+  },
+  "budgets_k": [
+    3,
+    6,
+    9,
+    12
+  ],
+  "max_horizon": 6,
+  "horizon_bands": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "origin_step_months": 1,
+  "methods": {
+    "local": {
+      "naive": "last revealed month (per day)",
+      "mean": "mean of revealed months (per day)",
+      "ses": "simple exponential smoothing, alpha on grid 0.1..0.9, chosen by in-sample one-step SSE",
+      "snaive": "same calendar month 12 months earlier (only k >= 12)"
+    },
+    "transfer": {
+      "transfer_profile": "source calendar-month index (pooled, normalised) x target deseasonalised level (mean of last min(6,k) revealed months)",
+      "shrinkage_transfer": "w * transfer_profile + (1 - w) * mean, w = n0 / (n0 + k), n0 = 6 (declared, not tuned)",
+      "pooled_ridge": "direct ridge per horizon on per-series-normalised features [lag1, mean of last 3, sin/cos target month]; trained on sources (+ target revealed windows); lambda = 1.0 on standardised features",
+      "level_shrink_per_kw": "EXPLORATORY, Main only: target per-kW level shrunk toward source per-kW level, (k*ybar + n0*mu_src)/(k + n0), n0 = 6, times source seasonal index"
+    },
+    "source_index": {
+      "window_months": 36,
+      "min_obs_per_calendar_month": 2,
+      "normalise": "each source by its own mean over the window"
+    },
+    "ses_grid": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "shrinkage_n0": 6,
+    "ridge_lambda": 1.0
+  },
+  "intervals": {
+    "method": "online relative split-conformal: half-width = q80 of |actual - forecast| / forecast among errors of the same method, budget and horizon band from OTHER sites whose target month <= the case origin",
+    "level": 0.8,
+    "min_errors": 20
+  },
+  "metrics": {
+    "per_case": [
+      "abs_error_kwh",
+      "smape",
+      "rae (abs error / mean of the revealed months)"
+    ],
+    "paired": "difference in RAE vs reference; cluster bootstrap over sites (2000 reps, seed 20261016) for a 95% CI of the mean difference; Wilcoxon signed-rank on site-mean differences",
+    "negative_transfer": "case level: share of cases where the transfer method's RAE > the best local method's RAE; site level: share of sites whose mean RAE is worse"
+  },
+  "bootstrap": {
+    "reps": 2000,
+    "seed": 20261016
+  },
+  "acceptance_rule_E4": {
+    "applies_to_methods": [
+      "transfer_profile",
+      "shrinkage_transfer",
+      "pooled_ridge"
+    ],
+    "reference": "best local method in hindsight on the same dataset and budget (naive / mean / ses; snaive at k = 12)",
+    "TRANSFER": "for a budget k, the transfer method (chosen by pooled E1+E2 mean RAE) beats the best local method by >= 5 % relative mean RAE AND the 95 % cluster-bootstrap CI of (transfer - best local) is entirely < 0, in BOTH E1 and E2",
+    "LOCAL": "the best local method beats every transfer method with a 95 % CI entirely > 0 (transfer worse) in at least one of E1/E2 and transfer is not accepted",
+    "ABSTAIN": "otherwise (mixed or inconclusive evidence)",
+    "local_method_for_LOCAL": "lowest pooled (E1+E2) mean RAE local method for that budget",
+    "budget_mapping_for_SAN": "largest tested budget <= the SAN case's revealed months",
+    "interval_reliability": "intervals labelled UNRELIABLE for SAN if the chosen method's E1 or E2 coverage is outside [0.70, 0.90]",
+    "margin_relative": 0.05,
+    "ci_level": 0.95
+  },
+  "e3_san": {
+    "series": [
+      "SAN_TOTAL_5_FEEDERS",
+      "SAN_EXCL_EXCLUDED_4_FEEDERS",
+      "each feeder individually"
+    ],
+    "min_revealed_months": 6,
+    "max_horizon": 3,
+    "source": "all six Main meters, months <= origin",
+    "production_comparison": "app.ku_evidence.short_history_forecast re-run at each origin with data <= origin (needs >= 9 months)",
+    "ruwais_note": "Private campus sensitivity observations omitted."
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "version": "1.0",
+  "created": "2026-09-28",
+  "status": "PREPARED_FOR_TEAM2_REVIEW_NOT_SENT_OR_INTEGRATED",
+  "ACN_PROXY_V1": {
+    "model": "Rule checks + frozen Isolation Forest + direct quantile HistGradientBoosting + widening-only CQR",
+    "data": "Alia ACN uniform/constrained session reconstructions, tested separately; zero session contribution for omitted hours conditional on complete export.",
+    "timezone": "UTC source alignment restored, calendar America/Los_Angeles; interval-end model convention.",
+    "data_quality": "Flags are not faults; originals retained; no independent fault labels.",
+    "emissions": "0.243 kgCO2/kWh EWEC 2024 generation proxy; counterfactual Abu Dhabi application, not measured KU or actual California emissions.",
+    "decisions": "No transfer/investment action evaluated on these ACN rows. Null is intentional, not ABSTAIN."
+  },
+  "URBANEV_TRANSFER_V1": {
+    "source_file": "alia_input/UrbanEV_harmonized.csv",
+    "sha256": "bae83ce0face7633354917830c08feb5190bebfdc2855d0c4cb22db925ef287e",
+    "data_kind": "URBANEV_RATED_POWER_DERIVED_ESTIMATES",
+    "source_zones": [
+      "UrbanEV_zone_102",
+      "UrbanEV_zone_104",
+      "UrbanEV_zone_105",
+      "UrbanEV_zone_106",
+      "UrbanEV_zone_107",
+      "UrbanEV_zone_108",
+      "UrbanEV_zone_109",
+      "UrbanEV_zone_110"
+    ],
+    "target_zones": [
+      "UrbanEV_zone_111",
+      "UrbanEV_zone_115",
+      "UrbanEV_zone_123",
+      "UrbanEV_zone_124",
+      "UrbanEV_zone_202",
+      "UrbanEV_zone_204"
+    ],
+    "selection": "First eight numeric zone IDs as sources, next six as targets; no outcome-based screening.",
+    "hourly_rows_per_zone": 4344,
+    "clock": "Naive supplied source clock, interval ends. Export timezone not independently verified.",
+    "cuts": {
+      "validation_start": "2023-01-02 00:00:00",
+      "calibration_start": "2023-01-16 00:00:00",
+      "test_start": "2023-01-30 00:00:00",
+      "test_stop": "2023-02-27 00:00:00"
+    },
+    "history_days": [
+      14,
+      28
+    ],
+    "target_availability": "14/28 training days PLUS 14 validation and 14 calibration days before test; not zero-shot cold start.",
+    "validation_selection": "Mean RMSE across two consecutive validation subperiods; models fixed, no refitting between subperiods.",
+    "depths": [
+      3,
+      6
+    ],
+    "blend_weights": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "iterations": 150,
+    "gate_margin": 0.02,
+    "max_interval_width_over_training_mean": 2.0,
+    "upstream_limit": "UrbanEV includes rated-power energy estimates, outlier replacement and forward/backward imputation. No guarantee of causal upstream inputs.",
+    "decision_units": "Illustrative dimensionless cost units; not currency, measured infrastructure capacity or KU investment advice."
+  },
+  "decision_evidence": {
+    "episode": "Four independent seven-day episodes per zone/history; capacity resets between episodes.",
+    "target": "Maximum hourly energy in next 24 hours (lead 0); hours 25-48 (lead 1).",
+    "capacity_proxy": "Target-training daily-peak energy percentiles 50,75,90; not physical charger limits.",
+    "upgrades": [
+      0.25,
+      0.5
+    ],
+    "capex_units": [
+      0.5,
+      2,
+      5
+    ],
+    "lead_days": [
+      0,
+      1
+    ],
+    "risk": [
+      "median",
+      "upper endpoint of fixed calibrated central 80% interval"
+    ],
+    "cost": "Installation cost plus sum of daily peak shortfall / target training hourly mean.",
+    "policy": "Invest once if forecast daily shortfall reduction times remaining active days exceeds cost; otherwise reevaluate tomorrow.",
+    "abstention": "GATED waits when model abstains; no forced investment.",
+    "oracle": "Minimum realized cost over never investing and every feasible install day under identical costs/capacity/lead time.",
+    "limits": "No actual currency, tariff, capex, discounting, installation project, demand elasticity, reliability benefit, emissions or measured unmet demand. Equal scenario weights are not probabilities. Upper-bound policy is a stress heuristic, not a guaranteed risk quantile."
+  },
+  "emissions_evidence": {
+    "scope": "Counterfactual Abu Dhabi operational-CO2 scenarios on historical ACN workloads, not actual California or KU emissions.",
+    "factor": {
+      "kgCO2_per_kWh": 0.243,
+      "year": 2024,
+      "type": "Annual power-generation intensity proxy",
+      "source": "https://www.ewec.ae/uploads/mediakit/0.58528900%201756278840/Statistical%20Report%202024.pdf",
+      "pdf_page_index": 42,
+      "printed_page": 42,
+      "not_live": true
+    },
+    "data_sources": [
+      {
+        "file": "ACN_constrained_forecasts.csv",
+        "sha256": "f0ed859414147cd677dcd4f8ca053579a480d8e1819a29d2791321e13f8888dd"
+      },
+      {
+        "file": "ACN_uniform_forecasts.csv",
+        "sha256": "566eeeac530f2afc7f9be5d86214ea10bd025bad842a67082567e149083de5ae"
+      }
+    ],
+    "aggregation": "Only unique horizon-1 target hours aggregated; rolling medians from successive origins, not a single 14-day-ahead forecast or expected total.",
+    "uncertainty": "Positive fixed scaling preserves per-hour quantile ordering and interval coverage. Never sum hourly quantiles/bounds and call them an aggregate 80% interval. Factor and scenario uncertainty separate from forecast intervals.",
+    "main_assumptions": {
+      "eta": 1,
+      "renewable_direct_factor": 0,
+      "renewable_definition": "Additional matched non-grid renewable supply; not subtraction of renewables already in grid factor. No certificate/market-based claim.",
+      "growth": "Demand scales with EV use under constant per-EV energy and charging participation; population growth alone need not have this effect."
+    },
+    "sensitivity": {
+      "growth": [
+        0,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "demand_reduction": [
+        0,
+        0.1,
+        0.2
+      ],
+      "additional_renewable": [
+        0,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "eta": [
+        1,
+        0.95,
+        0.9
+      ],
+      "factor_multipliers": [
+        0.8,
+        1,
+        1.2
+      ]
+    },
+    "limitations": [
+      "Actual KU current emissions unknown without meter energy/boundary and matching factor.",
+      "No lifecycle CO2e, battery manufacture, vehicle-versus-petrol savings, or validated marginal avoided emissions.",
+      "Renewable shares are availability assumptions, not solar sizing or guaranteed nighttime supply.",
+      "Demand reduction is an assumed reduction in energy, not simply delaying charging. Flat factor implies no benefit from timing-only shifts.",
+      "No real-time feed or retraining added.",
+      "No forecast model retraining or new forecasting accuracy gain."
+    ]
+  },
+  "trust_rule": {
+    "validation_margin": 0.02,
+    "anomaly_contamination": 0.01,
+    "max_interval_width_training_mean_ratio": 2.0,
+    "TRANSFER": "Validation RMSE beats LOCAL and best seasonal baseline by 2%.",
+    "LOCAL": "Otherwise local validation RMSE beats seasonal baseline by 2%.",
+    "ABSTAIN": "Neither qualifies, current anomaly flag, or too-wide/nonfinite interval. Fallback forecast untrusted; planning waits.",
+    "limitation": "Gate can block beneficial upgrades; has not been validated for real infrastructure decisions."
+  },
+  "required_before_deployment": [
+    "Verify KU meter boundaries, timezone and data provenance.",
+    "Resolve actual infrastructure capacity/cost inputs.",
+    "Agree schema and UI with Team 2.",
+    "Validate on fresh measured data; test outages and delayed arrivals.",
+    "Do not present hypotheses as live measurements."
+  ],
+  "time_contract": "A record is visible only if issued_at <= replay clock; outcomes only if available_at <= clock. Instant data availability at interval end is assumed. Real reporting delay must be added for production.",
+  "uncertainty": "P50 is median. Raw quantiles differ from calibrated endpoints. No summing hourly bounds into a period-wide 80% interval.",
+  "known_results": {
+    "forecast_transfer_gain_mean_percent": {
+      "h1": 28.32,
+      "h6": 16.7,
+      "h24": -5.93
+    },
+    "decision_cost_reduction_vs_local_percent": 4.26,
+    "gate_limitation": "Worse average planning cost than monitoring only in tested assumptions."
+  },
+  "code_sha256": {
+    "alia_evaluation/code/hybrid.py": "ec544c0453176758f03bebd2e8e0cdd89f1774bdbac77510ff0175f80c453f85",
+    "alia_evaluation/code/task5_forecast.py": "da70eeb84392d445cd7dbdf89970968800176f26addf699d46585c05ef6b4fbb",
+    "transfer_work/code/experiment.py": "29e22230edb7812a8fa29caccc940586a6b2e0927deae4b3067765e56ec2aeb5",
+    "transfer_work/code/decisions.py": "a3201f50b84428d51ef02801c48dc2d7e4d965f88d2d13a173ac78f3b2b534a5",
+    "emissions_work/code/emissions.py": "f81f6fbcf7adf31bc391d15ddb98357eb1a259aaf76ae5ad9fdc894e59fd1f79"
+  },
+  "evaluation_files": "evaluation/ contains retrospective test metrics and fit/calibration boundaries; never use as online inputs."
+}

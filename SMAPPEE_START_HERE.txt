@@ -1,0 +1,128 @@
+EVision — Main and SAN logger integration
+Prepared 29 November 2026
+
+WHAT IS READY
+The KU workspace now has a Campus logger readings link on Home and Settings.
+Open it to choose Main or SAN, inspect connection status, view received energy
+and see which hourly intervals are complete. Test data preview is optional and
+explicitly synthetic. Preview values are calculated in memory and are never
+saved as live readings or passed to forecasting.
+
+Without API access, the normal screen shows Awaiting connection. A chart with
+no measurements stays empty. A deliberately missing hour appears in preview
+to demonstrate the gap handling.
+
+THIS COPY
+This is a separate copy of Downloads/EVision 14, retaining its newer ML/XAI work.
+Your original folder, environment file and databases were not changed. Local
+passwords, runtime logs, environments and databases are excluded from delivery.
+Existing research assets and application source are included.
+
+TRY IT BEFORE API ACCESS
+1. Unzip EVision_Smappee_Ready.zip into a separate folder.
+2. Reuse your existing local EVision .env by copying it into this new EVision
+   folder. Leave the Smappee options unset. Use the same existing database setup.
+3. Stop the older EVision backend before starting this copy, so the iPad reaches
+   the updated backend. Start with EVision.command as usual.
+4. Open ios/EVIntelligence/EVIntelligence.xcodeproj in Xcode and run the app.
+   This is source code, not a signed App Store or physical-iPad installation.
+5. Sign in to KU. On Home or Settings, choose Campus logger readings.
+6. Check the normal Awaiting connection view. Turn on Test data preview and
+   switch between Main and SAN. Turn preview off to return to the empty live feed.
+
+WHEN API ACCESS ARRIVES
+1. Obtain authorized Smappee API access for both installed Connect locations.
+   The quoted cloud subscription does not by itself establish API entitlement.
+2. In this backend's local .env, set SMAPPEE_CLIENT_ID and
+   SMAPPEE_CLIENT_SECRET. Use the account grant authorized by Smappee:
+   SMAPPEE_USERNAME + SMAPPEE_PASSWORD, or SMAPPEE_REFRESH_TOKEN.
+   An externally managed SMAPPEE_ACCESS_TOKEN is also supported, but its expiry
+   and replacement must be handled by its issuer.
+3. Restart the backend after changing .env. The app never receives these secrets.
+4. From the EVision folder, inspect the authorized locations:
+      .venv/bin/python scripts/smappee_setup.py
+   Inspect one confirmed location's measurement configuration:
+      .venv/bin/python scripts/smappee_setup.py --location LOCATION_ID
+5. Copy config/smappee.example.json to config/smappee.json.
+   Fill the MAIN and SAN location IDs and the commissioned circuits. For each
+   circuit supply its measurement ID, label, unique circuit ID and all phase
+   consumption indices exactly as returned by meteringconfiguration. Example
+   structure only (replace every identifier with commissioned values):
+      "circuits": [{
+        "id": "main-selected-feed",
+        "label": "Confirmed monitored EV circuit",
+        "measurement_id": 2,
+        "consumption_indices": [1, 2, 3]
+      }]
+   Do not use the example's IDs or indices as actual device mappings.
+6. Confirm circuit coverage with the installer. Compare interval-start UTC
+   timestamps and energy units with actual API responses and the dashboard.
+   Only then set coverage_confirmed and timestamp_convention_confirmed to true
+   for that campus, and set enabled to true. Leave the other campus unconfirmed
+   until its own installation is ready. max_average_kw is optional: configure
+   it only from an approved circuit limit, not from an assumed site capacity.
+7. Once enabled, the server checks each campus every 15 minutes. Sync now uses
+   that same schedule; it cannot bypass the cloud request budget.
+8. Compare both campuses against Smappee, test internet loss and reconnection,
+   and check that the measured circuit coverage is correctly labelled.
+
+HOW THE DATA IS HANDLED
+- HTTPS cloud reads only; this addition has no charger-control commands.
+- Smappee v3 five-minute active-channel energy is in Wh, converted to kWh.
+  Average kW over five minutes is kWh x 12; it is not instantaneous power.
+- Campus location IDs must be distinct. All phase channels of each configured
+  measurement must match Smappee before import. GRID and child circuits cannot
+  be summed together. One logger does not imply all chargers are covered.
+- Invalid, missing, incomplete and out-of-window readings are rejected. Missing
+  values are not zeros. Explicit valid zero-energy readings remain zero.
+- Duplicates are stored once. Conflicting revisions are quarantined; that circuit
+  interval is excluded from totals and complete hours pending reconciliation.
+- Only 12 valid five-minute samples for every selected circuit form a complete
+  hourly value. Incomplete hours are omitted from the chart, not joined by a line.
+- A received-energy total can be partial; the screen labels it and shows gaps.
+- Latest reading and last successful sync are separate timestamps. Readings over
+  30 minutes old show Data delayed. A cloud error preserves stored measurements
+  while showing an error status.
+- Live data is stored separately in var/smappee/readings.sqlite3 with restricted
+  file permissions and mapping-specific provenance hashes. It is not inserted
+  into existing monthly, virtual, historical or research tables.
+- Rejection records contain reason codes; conflicts exclude the previous value.
+  A source hash establishes stored-input lineage, not physical accuracy.
+- There is a persistent local budget of 18 cloud requests per sliding hour shared
+  by Main, SAN, authentication and the setup helper. Smappee currently documents
+  20 calls/hour. Calls from other applications using the account are not counted
+  here. HTTP 429 pauses both campuses; no automatic rapid retry is performed.
+- Each sync fetches a bounded 24-hour page, with one hour of overlap for delayed
+  uploads. Extended outages catch up over later polls. Upload delays exceeding
+  the overlap can leave gaps that require supervised backfill. Conflicting
+  revisions require review; they are never silently overwritten.
+- OAuth access and rotated refresh tokens are held in process memory. A refresh-
+  token-only installation must supply a current token after a process restart;
+  vendor-approved password-grant configuration can obtain a fresh token itself.
+
+FORECASTING AND REMAINING VALIDATION
+The feed prepares complete hourly measurements for future model development.
+It does not silently reuse the research models or publish new measured-hourly
+forecasts. KU monthly forecasts continue unchanged. A suitable history window,
+forecast model and measured-data evaluation need to be approved before connecting
+this feed to decisions or investment recommendations.
+
+Offline tests and an Xcode simulator-target build are provided as software
+verification. They are not evidence of physical installation, cloud permissions,
+actual response compatibility or agreement with commissioned meters.
+
+TECHNICAL DOCUMENTATION
+docs/SMAPPEE_INTEGRATION.md describes configuration and API routes.
+docs/SMAPPEE_REPORT_SECTION.txt contains an insertion-ready report section.
+evidence/smappee/ contains this change's test results and source change manifest.
+
+OFFICIAL REFERENCES (checked 29 November 2026)
+API access and rate limits:
+https://support.smappee.com/hc/en-gb/articles/360045704651-Can-I-get-access-to-the-data-via-API
+Consumption, units and aggregation:
+https://smappee.atlassian.net/wiki/spaces/DEVAPI/pages/526581813/Get+Consumption
+Channel mapping:
+https://smappee.atlassian.net/wiki/spaces/DEVAPI/pages/916422661/Get+metering+configuration
+Authentication:
+https://smappee.atlassian.net/wiki/spaces/DEVAPI/pages/8552463/Get+token
+https://smappee.atlassian.net/wiki/spaces/DEVAPI/pages/8552461/Refresh+token

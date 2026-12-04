@@ -1,0 +1,52 @@
+{
+  "validated_on": "2026-09-16",
+  "python": "3.12",
+  "core_and_https_suite": {
+    "command": "python -m pytest tests/test_core.py tests/test_https.py -q",
+    "passed": 31,
+    "failed": 0,
+    "duration_seconds": 6.37,
+    "environment": "fresh isolated Windows venv populated from requirements.txt",
+    "warnings": ["Starlette httpx TestClient deprecation", "anyio BlockingPortal alias deprecation"]
+  },
+  "coverage": [
+    "Complete signed-payload tampering and malformed schema",
+    "Unknown, revoked and unauthorized sources",
+    "Invalid MAC and invalid token cannot advance sequence",
+    "Persistent replay state and idempotent retries across restart",
+    "Concurrent identical retries across two SQLite connections",
+    "Concurrent conflicting messages sharing one sequence",
+    "Quarantine exclusion from accepted history",
+    "Historical measurement time separated from fresh transmission time",
+    "Future and overlapping source timestamps cannot poison accepted timeline",
+    "Anomaly detection, detector failure closure and contiguous-history gate",
+    "Duplicate JSON keys, nonfinite JSON, request bounds and admin separation",
+    "Actual TCP TLS ingestion with trusted certificate and hostname verification",
+    "Untrusted certificate and wrong-hostname rejection",
+    "Unique generated credentials and refusal to overwrite runtime state"
+  ],
+  "windows_launcher": {
+    "successful_runs": 2,
+    "mode": "rules_plus_isolation_forest",
+    "credentials_location": "private test runtime outside the deliverable",
+    "process_cleanup": "owned server process tree stopped after each successful run",
+    "persistence": "second run reused database, device credentials and client sequence state",
+    "startup_note": "First cold start exceeded the original 30-second probe. Launcher now permits 90 seconds and subsequent runs passed."
+  },
+  "demo_observations": {
+    "clean": "accepted",
+    "benign_retry": "duplicate; no second accepted insertion",
+    "unsigned_tamper": "quarantined INTEGRITY_FAILED",
+    "signed_negative": "quarantined NEGATIVE_ENERGY",
+    "signed_statistical_spike_450_kwh": "accepted: retained as an honest statistical detection miss",
+    "recovery": "accepted",
+    "two_hour_demo_gate": "ALLOW; the shortened window is demonstration-only, default policy is 24 hours"
+  },
+  "limitations": [
+    "Local prototype only; no live KU hardware or public target was tested",
+    "SQLite audit is ordinary persistent storage, not a tamper-evident ledger",
+    "Generated development TLS certificate expires after 30 days",
+    "No production provisioning, key rotation, rate limiting or retention policy",
+    "Authentication and a high policy trust score do not prove a sensor reading is truthful"
+  ]
+}

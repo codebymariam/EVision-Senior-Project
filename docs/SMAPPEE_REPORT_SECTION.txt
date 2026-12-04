@@ -1,0 +1,48 @@
+4.3 Smappee Monitoring Preparation for Main and SAN Campuses
+
+The planned physical monitoring arrangement comprises a Smappee monitoring set
+at Khalifa University Main Campus and a second set at SAN Campus, subject to
+procurement and commissioning confirmation. Quotation QT-20261005-00618, dated
+5 October 2026, specifies two Power Boxes, two Connect gateways, two CT Hubs,
+six 100 A current transformers and installation at both campuses. These items
+establish a proposed equipment scope, not proof of purchase or complete coverage
+of every campus charger. The monitored circuits must be confirmed independently.
+
+The intended measurement chain is current transformers and voltage measurement,
+followed by the Power Box, Connect gateway, Smappee cloud, EVision backend and
+iPad application. The backend retrieves authorized cloud records and maps them
+to a declared campus and circuit. API entitlement and access credentials remain
+separate commissioning requirements.
+
+Software preparation adds a campus logger screen to the KU Home and Settings
+views, with separate Main and SAN selection, connection status, latest-reading
+time, received-energy history and data-quality indicators. The integration
+converts documented five-minute channel energy from Wh to kWh. Complete hourly
+values require all twelve five-minute intervals for every configured circuit.
+Missing data are not converted to zero. Duplicate records are stored once;
+conflicting revisions are retained as rejection evidence and excluded from
+accepted hourly values. Measurements are stored separately from existing KU
+monthly records, research outputs and virtual operations.
+
+Until access and mapping are configured, the normal view reports Awaiting
+connection. An optional, explicitly labelled synthetic preview exercises the
+same normalization and hourly-coverage logic without storing test data as
+measurements. The connector includes bounded cloud polling, a request budget,
+OAuth handling and delayed-data indicators. These controls support integration
+readiness but do not establish physical meter accuracy or production security.
+
+The prepared software has offline integration tests and an Xcode simulator-target
+build. Physical installation, authorized cloud access, actual response-format
+verification and comparison with the commissioned Smappee dashboard remain
+outstanding. Hourly forecasting on this new feed is withheld pending suitable
+measured history and separate model validation; existing monthly forecasting
+remains available.
+
+Suggested references to number within the final report:
+1. Ethan Apex Solar, quotation QT-20261005-00618, 5 October 2026, PDF pp. 1-2.
+2. Smappee, Get Electricity Consumption, API documentation.
+3. Smappee, Get metering configuration, API documentation.
+4. Smappee, Can I get access to the data via API?, support documentation.
+
+This section is provided for insertion. The existing team report was not edited
+or repaginated as part of the app change.

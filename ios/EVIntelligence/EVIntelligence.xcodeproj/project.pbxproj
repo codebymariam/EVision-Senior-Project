@@ -1,0 +1,515 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B10000000000000000000001 /* EVIntelligenceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000001 /* EVIntelligenceApp.swift */; };
+		B10000000000000000000002 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000002 /* RootView.swift */; };
+		B10000000000000000000003 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000003 /* Theme.swift */; };
+		B10000000000000000000004 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000004 /* Models.swift */; };
+		B10000000000000000000005 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000005 /* APIClient.swift */; };
+		B10000000000000000000006 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000006 /* AppState.swift */; };
+		B10000000000000000000008 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000008 /* Components.swift */; };
+		B20000000000000000000003 /* PlannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* PlannerView.swift */; };
+		B20000000000000000000005 /* EvidenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* EvidenceView.swift */; };
+		B20000000000000000000006 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* SettingsView.swift */; };
+		B20000000000000000000007 /* Team1SimulatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000007 /* Team1SimulatorView.swift */; };
+		B30000000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000001 /* Assets.xcassets */; };
+		B80000000000000000000001 /* SyntheticDataset.json in Resources */ = {isa = PBXBuildFile; fileRef = A80000000000000000000001 /* SyntheticDataset.json */; };
+		B30000000000000000000002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000002 /* PrivacyInfo.xcprivacy */; };
+		B50000000000000000000001 /* SyntheticDataset.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50000000000000000000001 /* SyntheticDataset.swift */; };
+		B50000000000000000000002 /* SyntheticDatasetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50000000000000000000002 /* SyntheticDatasetView.swift */; };
+		B60000000000000000000001 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60000000000000000000001 /* DesignSystem.swift */; };
+		B60000000000000000000002 /* ResearchModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60000000000000000000002 /* ResearchModels.swift */; };
+		B60000000000000000000003 /* ResearchStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60000000000000000000003 /* ResearchStore.swift */; };
+		B60000000000000000000004 /* ResearchComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60000000000000000000004 /* ResearchComponents.swift */; };
+		B60000000000000000000005 /* ForecastObservedChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60000000000000000000005 /* ForecastObservedChart.swift */; };
+		B90000000000000000000001 /* KUModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000001 /* KUModels.swift */; };
+		B90000000000000000000002 /* KUStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000002 /* KUStore.swift */; };
+		B90000000000000000000003 /* KUComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000003 /* KUComponents.swift */; };
+		B90000000000000000000010 /* KUEvidenceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000010 /* KUEvidenceModels.swift */; };
+		B90000000000000000000011 /* KUEvidenceViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000011 /* KUEvidenceViews.swift */; };
+		B9000000000000000000015 /* SiteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9000000000000000000015 /* SiteStore.swift */; };
+		B9000000000000000000014 /* SiteModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9000000000000000000014 /* SiteModels.swift */; };
+		B9000000000000000000017 /* KUTransferModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9000000000000000000017 /* KUTransferModels.swift */; };
+		B9000000000000000000019 /* OperationsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9000000000000000000019 /* OperationsModels.swift */; };
+		B90000000000000000000022 /* ExplainSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000022 /* ExplainSheets.swift */; };
+		B90000000000000000000030 /* DSKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000030 /* DSKit.swift */; };
+		B90000000000000000000031 /* MallModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000031 /* MallModels.swift */; };
+		B90000000000000000000032 /* MallStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000032 /* MallStore.swift */; };
+		B90000000000000000000033 /* MallScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000033 /* MallScreens.swift */; };
+		B90000000000000000000034 /* MallInsights.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000034 /* MallInsights.swift */; };
+		B90000000000000000000035 /* InfrastructureScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000035 /* InfrastructureScreens.swift */; };
+		B90000000000000000000036 /* InfrastructureModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000036 /* InfrastructureModels.swift */; };
+		B90000000000000000000037 /* SecurityModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000037 /* SecurityModels.swift */; };
+		B90000000000000000000038 /* SecurityStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000038 /* SecurityStore.swift */; };
+		B90000000000000000000039 /* SecurityCenterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000039 /* SecurityCenterView.swift */; };
+		B90000000000000000000047 /* OperationsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000047 /* OperationsViews.swift */; };
+		B90000000000000000000048 /* DecisionSupportViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000048 /* DecisionSupportViews.swift */; };
+		B90000000000000000000041 /* PlatformModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000041 /* PlatformModels.swift */; };
+		B90000000000000000000042 /* PlatformStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000042 /* PlatformStore.swift */; };
+		B90000000000000000000043 /* PlatformComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000043 /* PlatformComponents.swift */; };
+		B90000000000000000000044 /* PlatformHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000044 /* PlatformHomeView.swift */; };
+		B90000000000000000000045 /* PlatformModules.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000045 /* PlatformModules.swift */; };
+		B90000000000000000000046 /* TariffViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000046 /* TariffViews.swift */; };
+		B90000000000000000000040 /* SecurityDemoResearchViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000040 /* SecurityDemoResearchViews.swift */; };
+		B90000000000000000000021 /* ForecastHistoryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000021 /* ForecastHistoryViews.swift */; };
+		B90000000000000000000020 /* ForecastInsightModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000020 /* ForecastInsightModels.swift */; };
+		B900000000000000000001A /* OperationsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A900000000000000000001A /* OperationsStore.swift */; };
+		B900000000000000000001B /* OpsComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A900000000000000000001B /* OpsComponents.swift */; };
+		B900000000000000000001C /* SiteOperatorScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = A900000000000000000001C /* SiteOperatorScreens.swift */; };
+		B900000000000000000001D /* OutlookViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A900000000000000000001D /* OutlookViews.swift */; };
+		B900000000000000000001E /* KUOperatorViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A900000000000000000001E /* KUOperatorViews.swift */; };
+		B900000000000000000001F /* ResearchValidationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A900000000000000000001F /* ResearchValidationView.swift */; };
+		B90000000000000000000012 /* KUScenarioToolsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000012 /* KUScenarioToolsView.swift */; };
+		B90000000000000000000004 /* KUSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000004 /* KUSheets.swift */; };
+		B90000000000000000000005 /* KUScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000005 /* KUScreens.swift */; };
+		B70000000000000000000001 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A70000000000000000000001 /* HomeView.swift */; };
+		B90000000000000000000013 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000013 /* LoginView.swift */; };
+		B9000000000000000000016 /* SiteViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9000000000000000000016 /* SiteViews.swift */; };
+		B9000000000000000000018 /* KUTransferViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9000000000000000000018 /* KUTransferViews.swift */; };
+		B70000000000000000000002 /* LiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A70000000000000000000002 /* LiveView.swift */; };
+		B70000000000000000000003 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A70000000000000000000003 /* InsightsView.swift */; };
+		B70000000000000000000004 /* AlertsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A70000000000000000000004 /* AlertsView.swift */; };
+		B70000000000000000000005 /* ResearchPlanningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A70000000000000000000005 /* ResearchPlanningView.swift */; };
+		B70000000000000000000006 /* EvidenceSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A70000000000000000000006 /* EvidenceSheet.swift */; };
+		B0F000000000000000000001 /* CampusLoggerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F000000000000000000001 /* CampusLoggerView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A10000000000000000000001 /* EVIntelligenceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EVIntelligenceApp.swift; sourceTree = "<group>"; };
+		A10000000000000000000002 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		A10000000000000000000003 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		A10000000000000000000004 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		A10000000000000000000005 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		A10000000000000000000006 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		A10000000000000000000008 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		A20000000000000000000003 /* PlannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerView.swift; sourceTree = "<group>"; };
+		A20000000000000000000005 /* EvidenceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvidenceView.swift; sourceTree = "<group>"; };
+		A20000000000000000000006 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A20000000000000000000007 /* Team1SimulatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Team1SimulatorView.swift; sourceTree = "<group>"; };
+		A30000000000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A30000000000000000000002 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A80000000000000000000001 /* SyntheticDataset.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = SyntheticDataset.json; sourceTree = "<group>"; };
+		A30000000000000000000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A40000000000000000000001 /* EVIntelligence.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EVIntelligence.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A50000000000000000000001 /* SyntheticDataset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyntheticDataset.swift; sourceTree = "<group>"; };
+		A50000000000000000000002 /* SyntheticDatasetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyntheticDatasetView.swift; sourceTree = "<group>"; };
+		A60000000000000000000001 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		A60000000000000000000002 /* ResearchModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResearchModels.swift; sourceTree = "<group>"; };
+		A60000000000000000000003 /* ResearchStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResearchStore.swift; sourceTree = "<group>"; };
+		A60000000000000000000004 /* ResearchComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResearchComponents.swift; sourceTree = "<group>"; };
+		A60000000000000000000005 /* ForecastObservedChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastObservedChart.swift; sourceTree = "<group>"; };
+		A90000000000000000000001 /* KUModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KUModels.swift; sourceTree = "<group>"; };
+		A90000000000000000000002 /* KUStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KUStore.swift; sourceTree = "<group>"; };
+		A90000000000000000000003 /* KUComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KUComponents.swift; sourceTree = "<group>"; };
+		A90000000000000000000010 /* KUEvidenceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KUEvidenceModels.swift; sourceTree = "<group>"; };
+		A90000000000000000000011 /* KUEvidenceViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KUEvidenceViews.swift; sourceTree = "<group>"; };
+		A9000000000000000000015 /* SiteStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteStore.swift; sourceTree = "<group>"; };
+		A9000000000000000000014 /* SiteModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteModels.swift; sourceTree = "<group>"; };
+		A9000000000000000000017 /* KUTransferModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KUTransferModels.swift; sourceTree = "<group>"; };
+		A9000000000000000000019 /* OperationsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperationsModels.swift; sourceTree = "<group>"; };
+		A90000000000000000000022 /* ExplainSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExplainSheets.swift; sourceTree = "<group>"; };
+		A90000000000000000000030 /* DSKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DSKit.swift; sourceTree = "<group>"; };
+		A90000000000000000000031 /* MallModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MallModels.swift; sourceTree = "<group>"; };
+		A90000000000000000000032 /* MallStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MallStore.swift; sourceTree = "<group>"; };
+		A90000000000000000000033 /* MallScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MallScreens.swift; sourceTree = "<group>"; };
+		A90000000000000000000034 /* MallInsights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MallInsights.swift; sourceTree = "<group>"; };
+		A90000000000000000000035 /* InfrastructureScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfrastructureScreens.swift; sourceTree = "<group>"; };
+		A90000000000000000000036 /* InfrastructureModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfrastructureModels.swift; sourceTree = "<group>"; };
+		A90000000000000000000037 /* SecurityModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityModels.swift; sourceTree = "<group>"; };
+		A90000000000000000000038 /* SecurityStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityStore.swift; sourceTree = "<group>"; };
+		A90000000000000000000039 /* SecurityCenterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityCenterView.swift; sourceTree = "<group>"; };
+		A90000000000000000000047 /* OperationsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperationsViews.swift; sourceTree = "<group>"; };
+		A90000000000000000000048 /* DecisionSupportViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DecisionSupportViews.swift; sourceTree = "<group>"; };
+		A90000000000000000000041 /* PlatformModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformModels.swift; sourceTree = "<group>"; };
+		A90000000000000000000042 /* PlatformStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformStore.swift; sourceTree = "<group>"; };
+		A90000000000000000000043 /* PlatformComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformComponents.swift; sourceTree = "<group>"; };
+		A90000000000000000000044 /* PlatformHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformHomeView.swift; sourceTree = "<group>"; };
+		A90000000000000000000045 /* PlatformModules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformModules.swift; sourceTree = "<group>"; };
+		A90000000000000000000046 /* TariffViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TariffViews.swift; sourceTree = "<group>"; };
+		A90000000000000000000040 /* SecurityDemoResearchViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityDemoResearchViews.swift; sourceTree = "<group>"; };
+		A90000000000000000000021 /* ForecastHistoryViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastHistoryViews.swift; sourceTree = "<group>"; };
+		A90000000000000000000020 /* ForecastInsightModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastInsightModels.swift; sourceTree = "<group>"; };
+		A900000000000000000001A /* OperationsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperationsStore.swift; sourceTree = "<group>"; };
+		A900000000000000000001B /* OpsComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpsComponents.swift; sourceTree = "<group>"; };
+		A900000000000000000001C /* SiteOperatorScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteOperatorScreens.swift; sourceTree = "<group>"; };
+		A900000000000000000001D /* OutlookViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutlookViews.swift; sourceTree = "<group>"; };
+		A900000000000000000001E /* KUOperatorViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KUOperatorViews.swift; sourceTree = "<group>"; };
+		A900000000000000000001F /* ResearchValidationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResearchValidationView.swift; sourceTree = "<group>"; };
+		A90000000000000000000012 /* KUScenarioToolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KUScenarioToolsView.swift; sourceTree = "<group>"; };
+		A90000000000000000000004 /* KUSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KUSheets.swift; sourceTree = "<group>"; };
+		A90000000000000000000005 /* KUScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KUScreens.swift; sourceTree = "<group>"; };
+		A70000000000000000000001 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		A90000000000000000000013 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		A9000000000000000000016 /* SiteViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteViews.swift; sourceTree = "<group>"; };
+		A9000000000000000000018 /* KUTransferViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KUTransferViews.swift; sourceTree = "<group>"; };
+		A70000000000000000000002 /* LiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveView.swift; sourceTree = "<group>"; };
+		A70000000000000000000003 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
+		A70000000000000000000004 /* AlertsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertsView.swift; sourceTree = "<group>"; };
+		A70000000000000000000005 /* ResearchPlanningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResearchPlanningView.swift; sourceTree = "<group>"; };
+		A70000000000000000000006 /* EvidenceSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvidenceSheet.swift; sourceTree = "<group>"; };
+		A0F000000000000000000001 /* CampusLoggerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CampusLoggerView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D10000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C10000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				C10000000000000000000002 /* EVIntelligence */,
+				C10000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C10000000000000000000002 /* EVIntelligence */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000001 /* EVIntelligenceApp.swift */,
+				A10000000000000000000002 /* RootView.swift */,
+				A10000000000000000000003 /* Theme.swift */,
+				A10000000000000000000004 /* Models.swift */,
+				A10000000000000000000005 /* APIClient.swift */,
+				A10000000000000000000006 /* AppState.swift */,
+				A10000000000000000000008 /* Components.swift */,
+				A50000000000000000000001 /* SyntheticDataset.swift */,
+				A80000000000000000000001 /* SyntheticDataset.json */,
+				A60000000000000000000001 /* DesignSystem.swift */,
+				A60000000000000000000002 /* ResearchModels.swift */,
+				A60000000000000000000003 /* ResearchStore.swift */,
+				A60000000000000000000004 /* ResearchComponents.swift */,
+				A60000000000000000000005 /* ForecastObservedChart.swift */,
+				A90000000000000000000001 /* KUModels.swift */,
+				A90000000000000000000002 /* KUStore.swift */,
+				A90000000000000000000003 /* KUComponents.swift */,
+				A90000000000000000000004 /* KUSheets.swift */,
+				A90000000000000000000012 /* KUScenarioToolsView.swift */,
+				A90000000000000000000011 /* KUEvidenceViews.swift */,
+				A9000000000000000000015 /* SiteStore.swift */,
+				A9000000000000000000014 /* SiteModels.swift */,
+				A9000000000000000000017 /* KUTransferModels.swift */,
+				A9000000000000000000019 /* OperationsModels.swift */,
+				A90000000000000000000020 /* ForecastInsightModels.swift */,
+				A90000000000000000000036 /* InfrastructureModels.swift */,
+				A90000000000000000000032 /* MallStore.swift */,
+				A90000000000000000000037 /* SecurityModels.swift */,
+				A90000000000000000000038 /* SecurityStore.swift */,
+				A90000000000000000000041 /* PlatformModels.swift */,
+				A90000000000000000000042 /* PlatformStore.swift */,
+				A90000000000000000000031 /* MallModels.swift */,
+				A90000000000000000000030 /* DSKit.swift */,
+				A900000000000000000001A /* OperationsStore.swift */,
+				A90000000000000000000010 /* KUEvidenceModels.swift */,
+				C20000000000000000000001 /* Screens */,
+				A30000000000000000000001 /* Assets.xcassets */,
+				A30000000000000000000002 /* PrivacyInfo.xcprivacy */,
+				A30000000000000000000003 /* Info.plist */,
+			);
+			path = EVIntelligence;
+			sourceTree = "<group>";
+		};
+		C20000000000000000000001 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				A90000000000000000000013 /* LoginView.swift */,
+				A9000000000000000000016 /* SiteViews.swift */,
+				A9000000000000000000018 /* KUTransferViews.swift */,
+				A900000000000000000001B /* OpsComponents.swift */,
+				A90000000000000000000022 /* ExplainSheets.swift */,
+				A90000000000000000000021 /* ForecastHistoryViews.swift */,
+				A90000000000000000000035 /* InfrastructureScreens.swift */,
+				A90000000000000000000034 /* MallInsights.swift */,
+				A90000000000000000000039 /* SecurityCenterView.swift */,
+				A90000000000000000000047 /* OperationsViews.swift */,
+				A90000000000000000000048 /* DecisionSupportViews.swift */,
+				A90000000000000000000043 /* PlatformComponents.swift */,
+				A90000000000000000000044 /* PlatformHomeView.swift */,
+				A90000000000000000000045 /* PlatformModules.swift */,
+				A0F000000000000000000001 /* CampusLoggerView.swift */,
+				A90000000000000000000046 /* TariffViews.swift */,
+				A90000000000000000000040 /* SecurityDemoResearchViews.swift */,
+				A90000000000000000000033 /* MallScreens.swift */,
+				A900000000000000000001C /* SiteOperatorScreens.swift */,
+				A900000000000000000001D /* OutlookViews.swift */,
+				A900000000000000000001E /* KUOperatorViews.swift */,
+				A900000000000000000001F /* ResearchValidationView.swift */,
+				A70000000000000000000001 /* HomeView.swift */,
+				A70000000000000000000002 /* LiveView.swift */,
+				A70000000000000000000003 /* InsightsView.swift */,
+				A70000000000000000000004 /* AlertsView.swift */,
+				A70000000000000000000005 /* ResearchPlanningView.swift */,
+				A90000000000000000000005 /* KUScreens.swift */,
+				A70000000000000000000006 /* EvidenceSheet.swift */,
+				A20000000000000000000003 /* PlannerView.swift */,
+				A20000000000000000000005 /* EvidenceView.swift */,
+				A20000000000000000000006 /* SettingsView.swift */,
+				A20000000000000000000007 /* Team1SimulatorView.swift */,
+				A50000000000000000000002 /* SyntheticDatasetView.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A40000000000000000000001 /* EVIntelligence.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10000000000000000000001 /* EVIntelligence */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F20000000000000000000001 /* Build configuration list for PBXNativeTarget "EVIntelligence" */;
+			buildPhases = (
+				D20000000000000000000001 /* Sources */,
+				D10000000000000000000001 /* Frameworks */,
+				D30000000000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = EVIntelligence;
+			productName = EVIntelligence;
+			productReference = A40000000000000000000001 /* EVIntelligence.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E20000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					E10000000000000000000001 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = F10000000000000000000001 /* Build configuration list for PBXProject "EVIntelligence" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C10000000000000000000001;
+			productRefGroup = C10000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E10000000000000000000001 /* EVIntelligence */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D30000000000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B30000000000000000000001 /* Assets.xcassets in Resources */,
+				B80000000000000000000001 /* SyntheticDataset.json in Resources */,
+				B30000000000000000000002 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D20000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B50000000000000000000001 /* SyntheticDataset.swift in Sources */,
+				B50000000000000000000002 /* SyntheticDatasetView.swift in Sources */,
+				B10000000000000000000001 /* EVIntelligenceApp.swift in Sources */,
+				B10000000000000000000002 /* RootView.swift in Sources */,
+				B10000000000000000000003 /* Theme.swift in Sources */,
+				B10000000000000000000004 /* Models.swift in Sources */,
+				B10000000000000000000005 /* APIClient.swift in Sources */,
+				B10000000000000000000006 /* AppState.swift in Sources */,
+				B10000000000000000000008 /* Components.swift in Sources */,
+				B20000000000000000000003 /* PlannerView.swift in Sources */,
+				B20000000000000000000005 /* EvidenceView.swift in Sources */,
+				B20000000000000000000006 /* SettingsView.swift in Sources */,
+				B20000000000000000000007 /* Team1SimulatorView.swift in Sources */,
+				B60000000000000000000001 /* DesignSystem.swift in Sources */,
+				B60000000000000000000002 /* ResearchModels.swift in Sources */,
+				B60000000000000000000003 /* ResearchStore.swift in Sources */,
+				B60000000000000000000004 /* ResearchComponents.swift in Sources */,
+				B60000000000000000000005 /* ForecastObservedChart.swift in Sources */,
+				B90000000000000000000001 /* KUModels.swift in Sources */,
+				B90000000000000000000002 /* KUStore.swift in Sources */,
+				B90000000000000000000003 /* KUComponents.swift in Sources */,
+				B90000000000000000000004 /* KUSheets.swift in Sources */,
+				B90000000000000000000012 /* KUScenarioToolsView.swift in Sources */,
+				B90000000000000000000011 /* KUEvidenceViews.swift in Sources */,
+				B9000000000000000000015 /* SiteStore.swift in Sources */,
+				B9000000000000000000014 /* SiteModels.swift in Sources */,
+				B9000000000000000000017 /* KUTransferModels.swift in Sources */,
+				B9000000000000000000019 /* OperationsModels.swift in Sources */,
+				B90000000000000000000022 /* ExplainSheets.swift in Sources */,
+				B90000000000000000000021 /* ForecastHistoryViews.swift in Sources */,
+				B90000000000000000000036 /* InfrastructureModels.swift in Sources */,
+				B90000000000000000000035 /* InfrastructureScreens.swift in Sources */,
+				B90000000000000000000034 /* MallInsights.swift in Sources */,
+				B90000000000000000000037 /* SecurityModels.swift in Sources */,
+				B90000000000000000000038 /* SecurityStore.swift in Sources */,
+				B90000000000000000000039 /* SecurityCenterView.swift in Sources */,
+				B90000000000000000000047 /* OperationsViews.swift in Sources */,
+				B90000000000000000000048 /* DecisionSupportViews.swift in Sources */,
+				B90000000000000000000041 /* PlatformModels.swift in Sources */,
+				B90000000000000000000042 /* PlatformStore.swift in Sources */,
+				B90000000000000000000043 /* PlatformComponents.swift in Sources */,
+				B90000000000000000000044 /* PlatformHomeView.swift in Sources */,
+				B90000000000000000000045 /* PlatformModules.swift in Sources */,
+				B0F000000000000000000001 /* CampusLoggerView.swift in Sources */,
+				B90000000000000000000046 /* TariffViews.swift in Sources */,
+				B90000000000000000000040 /* SecurityDemoResearchViews.swift in Sources */,
+				B90000000000000000000033 /* MallScreens.swift in Sources */,
+				B90000000000000000000032 /* MallStore.swift in Sources */,
+				B90000000000000000000031 /* MallModels.swift in Sources */,
+				B90000000000000000000030 /* DSKit.swift in Sources */,
+				B90000000000000000000020 /* ForecastInsightModels.swift in Sources */,
+				B900000000000000000001A /* OperationsStore.swift in Sources */,
+				B900000000000000000001B /* OpsComponents.swift in Sources */,
+				B900000000000000000001C /* SiteOperatorScreens.swift in Sources */,
+				B900000000000000000001D /* OutlookViews.swift in Sources */,
+				B900000000000000000001E /* KUOperatorViews.swift in Sources */,
+				B900000000000000000001F /* ResearchValidationView.swift in Sources */,
+				B90000000000000000000010 /* KUEvidenceModels.swift in Sources */,
+				B90000000000000000000005 /* KUScreens.swift in Sources */,
+				B70000000000000000000001 /* HomeView.swift in Sources */,
+				B90000000000000000000013 /* LoginView.swift in Sources */,
+				B9000000000000000000016 /* SiteViews.swift in Sources */,
+				B9000000000000000000018 /* KUTransferViews.swift in Sources */,
+				B70000000000000000000002 /* LiveView.swift in Sources */,
+				B70000000000000000000003 /* InsightsView.swift in Sources */,
+				B70000000000000000000004 /* AlertsView.swift in Sources */,
+				B70000000000000000000005 /* ResearchPlanningView.swift in Sources */,
+				B70000000000000000000006 /* EvidenceSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		F30000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		F30000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		F40000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = EVIntelligence/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.evintelligence.platform;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F40000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = EVIntelligence/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.evintelligence.platform;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F10000000000000000000001 /* Build configuration list for PBXProject "EVIntelligence" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F30000000000000000000001 /* Debug */,
+				F30000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F20000000000000000000001 /* Build configuration list for PBXNativeTarget "EVIntelligence" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F40000000000000000000001 /* Debug */,
+				F40000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E20000000000000000000001 /* Project object */;
+}

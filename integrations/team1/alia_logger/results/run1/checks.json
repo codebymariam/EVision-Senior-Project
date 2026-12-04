@@ -1,0 +1,14 @@
+{
+  "original_serial_restart_without_duplicates": true,
+  "original_naive_seed_host_timezone_difference_confirmed": {
+    "UTC": 497384,
+    "Asia/Dubai": 497380
+  },
+  "fixed_start_replay_and_two_hour_extension_preserve_history": true,
+  "adapter_host_timezone_independence": true,
+  "invalid_peak_scales_rejected": true,
+  "injected_negative_excluded_from_reference": true,
+  "injected_duplicate_rejected": true,
+  "flag_only_preserves_control_predictions": true,
+  "future_targets_for_all_three_horizons": true
+}

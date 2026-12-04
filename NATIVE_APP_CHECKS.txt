@@ -1,0 +1,27 @@
+Native iOS checks — 29 November 2026
+Recorded on the previous build. This package was rebuilt and its API rechecked on
+3 December 2026 (FORECAST_TIME_MACHINE_START_HERE.txt, VALIDATION); this walkthrough
+was not repeated.
+Device: disposable iPhone 18 Pro simulator, iOS 27.0.
+Backend: isolated localhost:8019 service with bundled recorded datasets.
+
+PASS: sign into External Research and open Forecasting.
+PASS: choose a historical cutoff (1 January 2019) and generate a forecast.
+PASS: compare Seasonal Baseline, Machine Learning and Hybrid overlays.
+PASS: Reveal Actual shows 32.52 kWh for the known target, each model's error,
+      and Machine Learning as closest even though Hybrid was recommended
+      from the earlier rolling comparison. Unknown later outcomes stay blank.
+PASS: toggle ML overlay without changing predictions or selection.
+PASS: save historical replay; journal retains expected values and displays
+      actual/error scores, snapshot kind, issued timestamp and cutoff.
+PASS: background worker reports running independently of client scoring.
+PASS: evidence form opens with source, dates and verification controls.
+      Evidence persistence and cutoff gating are covered by API tests.
+PASS: final Default / Connected buttons change only display; the three
+      forecast values and P10–P90 details were unchanged across the switch.
+PASS: journal issued timestamps appear immediately after a save in final build.
+
+The walkthrough found and led to fixes for blank immediate journal timestamps,
+request-time research model fitting, and concurrent initialization of the
+legacy research simulation control. The final backend error log was empty.
+Physical Smappee commissioning and physical-device signing were not performed.
