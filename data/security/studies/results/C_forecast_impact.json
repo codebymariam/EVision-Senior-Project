@@ -1,8 +1,0 @@
-{
-  "part": "C",
-  "candidate": "C2",
-  "preregistration_sha256": "539fa48def798453cf294ebc43680e445203dbce55325d1a0f20814497765ebc",
-  "elapsed_s": 111.8,
-  "forecaster": "app.team1_simulator_forecast.Team1QuantileForecaster (fitted once on clean pre-test history)",
-  "decision": "app.site_optimizer.target_hour_awareness + evaluate_hour (one-hour CVaR demonstration)"
-}

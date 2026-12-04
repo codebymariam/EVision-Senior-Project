@@ -1,79 +1,63 @@
 # EVision
 
-### EV charging demand forecasting and decision support
+EV charging demand forecasting and decision support. A Khalifa University senior design project built with **SwiftUI, FastAPI and PostgreSQL**.
 
-A senior design project at **Khalifa University** combining a SwiftUI iPad application, a FastAPI backend and PostgreSQL. EVision connects demand forecasts to infrastructure scenarios, tariffs, financial comparisons, sustainability estimates and data-integrity checks.
+[Watch the demo](docs/EVision_walkthrough.mp4) · [Read the public report](docs/SDP_II_Final_Report_Public.pdf)
 
-[Watch the walkthrough](docs/EVision_walkthrough.mp4) · [Read the public report](docs/SDP_II_Final_Report_Public.pdf) · [Browse screenshots](docs/screenshots) · [Setup guide](START_HERE.md)
+EVision combines demand forecasts and uncertainty ranges with infrastructure scenarios, tariffs, finance, CO₂e estimates and data-integrity checks. Its Forecast Time Machine lets users forecast from a historical cutoff and reveal the recorded outcomes. The video demonstrates the Mall workspace; its virtual operations are based on historical sessions, not live charger telemetry.
 
-[![EVision Mall workspace](docs/screenshots/Fig_B02_Home.jpg)](docs/EVision_walkthrough.mp4)
+## Run on your Mac
 
-## Explore the project
+1. Install **Xcode**, **Python 3.12** and **Postgres.app**. Open Postgres.app and initialize/start its server. Open Xcode once and finish its initial setup.
+2. Download **Dataset.zip, version 3**, directly from the [Jiaxing dataset publisher](https://doi.org/10.6084/m9.figshare.28182251). Consult its access and reuse terms. From the project folder, create the destination:
 
-- **Forecasting:** seasonal, machine-learning and hybrid forecasts with uncertainty ranges.
-- **Forecast Time Machine:** choose a historical cutoff, forecast using evidence available then, and reveal recorded outcomes.
-- **Decisions:** INVEST, MONITOR or ABSTAIN recommendations with evidence and limitations.
-- **Infrastructure:** compare a baseline with additional charging posts under stated assumptions.
-- **Tariffs and finance:** time-of-use prices, charging revenue and electricity costs.
-- **Sustainability:** energy-based CO₂e estimates with an explicit emissions factor.
-- **Security:** import validation, source fingerprints, workspace isolation, audit trails and an isolated Security Test Lab.
+   ```bash
+   mkdir -p data/historical/jiaxing_ev_charging
+   ```
 
-The demonstration follows the **Mall workspace**. Its virtual operations replay patterns from a published charging-session dataset; they are not live charger telemetry.
+   Put the archive there without unzipping it. Verify it:
 
-## Videos and report
+   ```bash
+   shasum -a 256 data/historical/jiaxing_ev_charging/Dataset.zip
+   ```
 
-| Material | Link |
-|---|---|
-| Captioned walkthrough, approximately 3 minutes | [Watch/download MP4](docs/EVision_walkthrough.mp4) |
-| Senior Design Project II final report, public edition | [Read PDF](docs/SDP_II_Final_Report_Public.pdf) |
-| Application screenshots | [18 screenshots](docs/screenshots) |
+   Expected SHA-256: `a97a1e13c0ab0b1dc5533266290b7fe557a563c28db3b53afc9f240f4d369181`.
+3. Start EVision:
 
-The report is a **redacted public edition**. Campus measurements, inventory details, procurement information, student IDs, signatures and internal administrative appendices are omitted. Original page numbering is retained. Its historical verification counts describe the full submission, not the reduced public test suite.
+   ```bash
+   chmod +x EVision.command
+   ./EVision.command start --local-only
+   ./EVision.command credentials
+   ```
 
-## Run locally
+   The launcher installs dependencies, creates missing databases and imports the demonstration data. It generates local login credentials in `.env`; keep that file private.
+4. Open `ios/EVIntelligence/EVIntelligence.xcodeproj` in Xcode, select an iPad simulator and press **Run**. Use Mall, Bus Station, Government Agency or External Research. The simulator connects to `http://127.0.0.1:8000`.
 
-Requirements: macOS, Xcode, Python 3.12 and PostgreSQL. The backend runs on your Mac; build the iPad application with Xcode.
+Use `./EVision.command stop` to stop the services and `./EVision.command status` to inspect them. For a physical iPad, run without `--local-only`, put the iPad and Mac on the same trusted network, configure your Xcode signing team, and enter the printed iPad server URL in the app.
 
-1. Follow [Data setup](docs/DATA_SETUP.md) to obtain the Jiaxing archive directly from its publisher.
-2. Follow [START_HERE.md](START_HERE.md) for the installation and database setup.
-3. Start the project:
+Optional Smappee monitoring is disabled by default. Its configuration template is `config/smappee.example.json`; credential variables are documented in `.env.example`. `scripts/smappee_setup.py` can inspect authorized service locations after credentials are configured. Only enable monitoring after confirming circuit mappings and coverage; keep real credentials and configuration out of Git.
 
-```bash
-chmod +x EVision.command
-./EVision.command start --local-only
-./EVision.command credentials
-```
+## Source layout
 
-Open `ios/EVIntelligence/EVIntelligence.xcodeproj` in Xcode and run on an iPad simulator. Use Mall, Bus Station, Government Agency or External Research. **Campus datasets are excluded**, and the campus monthly API reports that they are unavailable in this public distribution.
+- `app/`: backend, forecasts, decisions and security.
+- `ios/`: iPad source and required app assets.
+- `data/`: runtime inputs, research exports and security reference results.
+- `scripts/`, `simulator/`, `config/`: startup helpers and runtime configuration.
+- `docs/`: demo video and public report, including screenshots.
 
-Credentials are generated locally and stored in `.env`. Keep that file private.
+## Public edition and limitations
 
-## Verification
+Campus records and measured campus research outputs are excluded. Public mode is configured in `app/distribution.py`; the campus monthly API reports unavailable. The public report omits student IDs, signature fields, campus inventory/procurement details and internal administrative appendices. Original page numbering is retained.
 
-The iPad simulator build succeeded. After simplifying the project layout, 120 focused runtime checks and 5 subtests passed; one PostgreSQL-specific check was skipped. Test suites, experiment runners and developer tooling are excluded from this minimal distribution. The report's historical verification counts refer to the full project submission.
+Historical records and simulated operations do not establish live availability, verified electrical capacity or future performance. Scenarios depend on stated assumptions; live-site validation and user studies remain future work. The original dataset archive is obtained from the publisher rather than redistributed here.
 
-## Repository layout
-
-| Folder | Contents |
-|---|---|
-| `app/` | FastAPI services, forecasting, decisions and security |
-| `ios/` | SwiftUI iPad application and Xcode project |
-| `scripts/`, `simulator/` | Startup helpers and simulated ingestion |
-| `data/` | Synthetic examples, research exports and security reference data |
-| `docs/` | Public report, videos, screenshots and technical guides |
-
-## Data and limitations
-
-External sources include Jiaxing charging transactions, ACN-Data, UrbanEV and the Norway residential charging dataset. Sources and citations are listed in [Data setup](docs/DATA_SETUP.md), [Data provenance](docs/DATA_PROVENANCE_GUIDE.md) and the attribution below.
-
-Historical charging-session records do not establish live charger availability, verified electrical capacity or future performance. Financial and infrastructure scenarios depend on explicit assumptions. Prospective live-site validation and user studies remain future work.
+After the previous layout simplification, 120 focused runtime checks and 5 subtests passed, and the iPad simulator build succeeded. Test suites and developer tooling are excluded. The report's historical verification counts refer to the full submission.
 
 ## Team
 
-Alia Alshamsi · Shahad Alnaqbi · Mariam Alshehhi · Mohammed Al Qarah  
-Supervisor: Prof. Ameena Al-Sumaiti
+Alia Alshamsi · Shahad Alnaqbi · Mariam Alshehhi · Mohammed Al Qarah
 
-Original team contributions are retained in the application and simulator code. Third-party materials retain their own terms. This repository does not grant a blanket license over university data or third-party work.
+Supervisor: Prof. Ameena Al-Sumaiti. Original contributions remain in the source. Third-party materials retain their own terms; no blanket license over university data or third-party work is granted.
 
 ## Data attribution
 
